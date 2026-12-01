@@ -86,7 +86,24 @@
     });
   }
 
-  // Guide: highlight the section being read in the table of contents.
+  // Legal pages: build the section list from the document's headings.
+  var legalToc = document.querySelector(".legal-toc");
+  var legalHeadings = document.querySelectorAll(".legal-doc h2");
+  if (legalToc && legalHeadings.length) {
+    var list = legalToc.querySelector("ul");
+    legalHeadings.forEach(function (h, i) {
+      if (!h.id) h.id = "section-" + (i + 1);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    legalToc.hidden = false;
+  }
+
+  // Guide and legal pages: highlight the section being read in the table of contents.
   var tocLinks = document.querySelectorAll(".toc a[href^='#']");
   if (tocLinks.length && "IntersectionObserver" in window) {
     var byId = {};

@@ -14,12 +14,13 @@ It is a static site served by GitHub Pages from the root of the `main` branch. T
 | `script.js` | Optional enhancements: showcase tabs, header background, mobile menu closing, command search, table-of-contents highlight. Everything works without it. |
 | `img/` | PoW logo in web sizes, favicon, Apple touch icon and the link-preview image (generated from the source logo; the white lettering is filled in so it reads on the dark background). |
 | `fonts/` | Marcellus and Barlow (WOFF2, latin subset) with their SIL Open Font License texts. |
+| `_layouts/` | Page template that GitHub Pages wraps around `terms.md` and `privacy.md`, giving them the site header, footer and styling. `page.html` only points to `default.html`. |
 | `terms.md` | Terms of Service, published at `terms.html`. |
 | `privacy.md` | Privacy Policy, published at `privacy.html`. |
 
 The Discord messages shown on the landing page are HTML/CSS illustrations with demo data. To use real screenshots instead, replace the contents of a `.show-panel` figure (or the `.hero-shot` figure) with an `<img>`; make sure screenshots show no real names, IDs or private channels.
 
-The legal pages are Markdown rendered by GitHub Pages' built-in Jekyll processing. Do not add a `.nojekyll` file, and do not add an `index.md` next to `index.html` (both would generate the same page). Avoid creating `assets/css/style.css`, which is the path used by the default Pages theme that styles the legal pages.
+The legal pages are Markdown rendered by GitHub Pages' built-in Jekyll processing, inside `_layouts/default.html` (keep its SEO tag and its content placeholder when editing it). Do not add a `.nojekyll` file, and do not add an `index.md` next to `index.html` (both would generate the same page).
 
 ## Preserved URLs
 
