@@ -12,7 +12,7 @@ It is a static site served by GitHub Pages from the root of the `main` branch. T
 | `guide.html` | Guide and full command reference. |
 | `style.css` | Styling for both pages. |
 | `script.js` | Optional enhancements: showcase tabs, header background, mobile menu closing, command search, table-of-contents highlight. Everything works without it. |
-| `favicon.svg` | Site icon and logo. |
+| `img/` | PoW logo in web sizes, favicon, Apple touch icon and the link-preview image (generated from the source logo; the white lettering is filled in so it reads on the dark background). |
 | `fonts/` | Marcellus and Barlow (WOFF2, latin subset) with their SIL Open Font License texts. |
 | `terms.md` | Terms of Service, published at `terms.html`. |
 | `privacy.md` | Privacy Policy, published at `privacy.html`. |
