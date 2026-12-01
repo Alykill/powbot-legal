@@ -173,10 +173,6 @@ p { margin: 0 0 0.85rem; }
 .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
 .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
 
-/* Local-preview marker: highlights invite links until the verified URL is filled in. */
-a[href="#invite-link-pending"] { outline: 2px dashed #ff6b6b; outline-offset: 3px; }
-a[href="#invite-link-pending"]::after { content: " (link pending)"; font-weight: 400; font-size: 0.8em; }
-
 /* Hero */
 
 .hero {
