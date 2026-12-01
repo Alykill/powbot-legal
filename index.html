@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoW Bot — a Discord bot for Guild Wars 2 raid groups</title>
+  <meta name="description" content="PoW Bot schedules Guild Wars 2 raid events with sign-ups and reminders, collects dps.report logs automatically and posts summaries, analytics, records and yearly stats in Discord.">
+  <link rel="canonical" href="https://alykill.github.io/powbot-legal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PoW Bot">
+  <meta property="og:title" content="PoW Bot — a Discord bot for Guild Wars 2 raid groups">
+  <meta property="og:description" content="Event sign-ups, automatic dps.report log collection, end-of-event summaries, analytics and yearly stats for your Guild Wars 2 Discord community.">
+  <meta property="og:url" content="https://alykill.github.io/powbot-legal/">
+  <meta property="og:image" content="https://alykill.github.io/powbot-legal/img/pow-logo-512.png">
+  <meta property="og:image:alt" content="PoW Bot logo: a gold trophy with laurels">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-home">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6.5h16V20H4z M4 10.5h16 M8 3.5v5 M16 3.5v5 M8 14h2.5 M13.5 14H16 M8 17h2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h11a2 2 0 0 1 2 2v1h-4 M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7 M9 9h6 M9 12.5h6 M9 16h4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16 M6.5 20v-6 M11 20V8 M15.5 20v-9 M20 20V5 M5 11l5-5 4 3 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-laurel" viewBox="0 0 24 24"><path d="M12 21v-4 M8 21h8 M7.5 4c-3 3-3 8 1 11.5 M16.5 4c3 3 3 8-1 11.5 M5.8 8.2 4 7.6 M5.4 11.6l-1.9.2 M6.6 14.6l-1.6 1 M18.2 8.2l1.8-.6 M18.6 11.6l1.9.2 M17.4 14.6l1.6 1 M12 6l1.6 3.2 3.4.4-2.5 2.3.7 3.4L12 13.6l-3.2 1.7.7-3.4L7 9.6l3.4-.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-year" viewBox="0 0 24 24"><path d="M4 19V5 M4 19h16 M8 16v-3 M12 16V9 M16 16v-5 M20 16V6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="5.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.6 12H21 M17.5 12v3 M20.5 12v2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M6 4v4a5 5 0 0 0 5 5h1 M18 4v4a5 5 0 0 1-5 5h-1v7 M9 17l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7 M4 3.5v4.5h4.5 M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17z M3.5 9h17 M7 12.5h4 M7 15.5h4 M14 12.5h3.5v3H14z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z M12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8 M8.5 3.5c-.8 1 .8 2-.1 3 M12.5 3.5c-.8 1 .8 2-.1 3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><g transform="rotate(45 12 12)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 1.5 13.6 4v11h-3.2V4z"/><path d="M7.5 15h9"/><path d="M12 15v5"/><circle cx="12" cy="21.4" r="1.2"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="42" height="42">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-discord btn-compact" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
+      </a>
+      <details class="nav-mobile">
+        <summary aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav aria-label="Main (mobile)">
+          <ul>
+            <li><a href="#showcase">Showcase</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#get-started">Get started</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#support">Support</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true">
+        <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#f3dfaa" stop-opacity=".55"/>
+              <stop offset=".35" stop-color="#c8a560" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#c8a560" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#26314f"/><stop offset="1" stop-color="#111829"/>
+            </linearGradient>
+            <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#18213a"/><stop offset="1" stop-color="#0c1220"/>
+            </linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#c8a560" stop-opacity="0"/>
+              <stop offset=".62" stop-color="#e9cf8f" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#c8a560" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="blur-lg" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+            <filter id="blur-sm"><feGaussianBlur stdDeviation="1.2"/></filter>
+          </defs>
+
+          <g class="stars" fill="#dfe6ff">
+            <circle cx="120" cy="90" r="1.2"/><circle cx="260" cy="170" r=".9"/><circle cx="410" cy="60" r="1.4"/>
+            <circle cx="530" cy="210" r=".8"/><circle cx="690" cy="110" r="1.1"/><circle cx="820" cy="40" r=".9"/>
+            <circle cx="1490" cy="80" r="1.3"/><circle cx="1380" cy="200" r=".9"/><circle cx="1550" cy="260" r="1"/>
+            <circle cx="60" cy="300" r=".9"/><circle cx="330" cy="330" r="1.1"/><circle cx="940" cy="150" r=".8"/>
+            <circle cx="1240" cy="60" r="1.1"/><circle cx="600" cy="350" r=".7"/><circle cx="180" cy="420" r=".8"/>
+          </g>
+
+          <circle cx="1100" cy="450" r="400" fill="url(#moon)"/>
+
+          <g class="ring" transform="translate(1100 450) scale(.86)" fill="none" stroke="#c8a560">
+            <circle r="330" stroke-opacity=".38" stroke-width="1.2"/>
+            <circle r="318" stroke-opacity=".5" stroke-width="5" stroke-dasharray="1.5 15.8"/>
+            <circle r="268" stroke-opacity=".22" stroke-width="1"/>
+            <circle r="210" stroke-opacity=".14" stroke-width="1"/>
+            <g class="ring-spin">
+              <circle r="352" stroke-opacity=".28" stroke-width="1" stroke-dasharray="90 24 6 24"/>
+              <path d="M0 -362 7 -352 0 -342 -7 -352Z M0 362 7 352 0 342 -7 352Z M362 0 352 7 342 0 352 -7Z M-362 0 -352 7 -342 0 -352 -7Z" fill="#c8a560" fill-opacity=".55" stroke="none"/>
+            </g>
+            <g class="ring-spin-rev">
+              <circle r="292" stroke-opacity=".2" stroke-width="12" stroke-dasharray="2 40"/>
+            </g>
+          </g>
+
+          <path class="range-far" fill="url(#far)" d="M0 610 80 575 150 592 230 528 300 560 380 492 450 545 520 512 600 568 690 462 760 516 840 448 910 505 1000 470 1080 530 1160 462 1240 505 1330 432 1410 496 1500 460 1600 515V900H0Z"/>
+          <path d="M690 462 760 516 840 448 910 505 1000 470 1080 530 1160 462 1240 505 1330 432 1410 496" fill="none" stroke="url(#rim)" stroke-width="1.4" filter="url(#blur-sm)"/>
+
+          <ellipse cx="420" cy="640" rx="520" ry="46" fill="#5d6c9c" opacity=".16" filter="url(#blur-lg)"/>
+          <ellipse cx="1220" cy="610" rx="560" ry="40" fill="#8090c0" opacity=".12" filter="url(#blur-lg)"/>
+
+          <path class="range-mid" fill="url(#mid)" d="M0 700 100 640 170 676 260 596 340 648 420 604 500 666 600 584 660 628 740 556 820 640 900 596 980 668 1060 606 1150 676 1240 616 1320 660 1420 588 1500 640 1600 604V900H0Z"/>
+          <g fill="#0f1626">
+            <path d="M733 560V522l7-26 7 26v38z"/><path d="M749 572v-28l5-17 5 17v28z"/><path d="M720 576v-22l4-13 4 13v22z"/>
+          </g>
+          <circle cx="740" cy="512" r="2.2" fill="#f1d58f" class="beacon"/>
+
+          <ellipse cx="800" cy="735" rx="900" ry="60" fill="#3a4770" opacity=".22" filter="url(#blur-lg)"/>
+
+          <path class="range-near" fill="#080c16" d="M0 790 120 735 220 760 330 702 420 752 560 718 700 782 820 738 960 790 1100 748 1220 784 1360 728 1480 764 1600 736V900H0Z"/>
+        </svg>
+        <div class="embers">
+          <i style="--x:58%;--d:13s;--t:0s"></i><i style="--x:64%;--d:17s;--t:3s"></i><i style="--x:71%;--d:15s;--t:6s"></i>
+          <i style="--x:77%;--d:19s;--t:1s"></i><i style="--x:83%;--d:14s;--t:8s"></i><i style="--x:52%;--d:18s;--t:10s"></i>
+          <i style="--x:89%;--d:16s;--t:4s"></i><i style="--x:68%;--d:21s;--t:12s"></i><i style="--x:93%;--d:15s;--t:7s"></i>
+        </div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker"><svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg>A Discord bot for Guild Wars 2 raid groups</p>
+          <h1 id="hero-title">Track your <span class="nowrap">raid nights.</span></h1>
+          <p class="hero-lead">PoW runs your event sign-ups, collects your dps.report logs during the raid, and posts a summary with analytics and records when the event ends.</p>
+          <div class="hero-actions">
+            <a class="btn btn-discord btn-large" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
+            </a>
+            <a class="btn btn-gold-ghost btn-large" href="#get-started">Get started</a>
+          </div>
+          <p class="hero-foot">Free to use. Works with dps.report and auto-uploaders such as PlenBot.</p>
+        </div>
+
+        <!-- Illustrative mockup. To use a real screenshot, replace this figure's contents with an <img>. -->
+        <figure class="hero-shot" role="img" aria-label="Illustration of PoW's end-of-event summary posted in a Discord channel">
+          <div class="dc-msg dc-float dc-float-back">
+            <div class="dc-embed" style="--bar:#5865f2">
+              <p class="dc-embed-title">Event Scheduled: Raid Night</p>
+              <p class="dc-small"><b>Start:</b> Today at 20:30<br><b>Duration:</b> 3h</p>
+              <p class="dc-field-name">Sign-ups</p>
+              <p class="dc-list">Kestrel<br>Brannoc<br>Ilsa<br>Torvin<br>Maelis</p>
+              <div class="dc-buttons"><span class="dc-btn dc-btn-green">Sign Up</span><span class="dc-btn dc-btn-red">Sign Out</span><span class="dc-btn">Unable</span></div>
+            </div>
+          </div>
+          <div class="dc-msg dc-float dc-float-front">
+            <div class="dc-head">
+              <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+              <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+              <span class="dc-time">Today at 23:14</span>
+            </div>
+            <div class="dc-embed" style="--bar:#2ecc71">
+              <p class="dc-embed-title">Event Summary — Raid Night</p>
+              <p class="dc-record">New Record: <b>Fastest Clear Time</b>!</p>
+              <p>You killed <b>11</b> bosses (14 tries) during this event.</p>
+              <div class="dc-cols">
+                <div><p class="dc-field-name">Session</p><p>Start: 20:31<br>End: 23:13</p></div>
+                <div><p class="dc-field-name">Distribution</p><p>Total: 2h 42m<br>Fight: 1h 49m<br>Wait: 53m</p></div>
+              </div>
+              <p class="dc-field-name">Session stars</p>
+              <p>Dead Weight: Torvin (3)<br>Horizontal Hero: Kestrel (5)<br>Medic: Ilsa (1m 48s)</p>
+              <p class="dc-field-name">Wing 1 — Spirit Vale</p>
+              <p>• <b>Vale Guardian</b> — 1 pull(s) <span class="dc-link">3:58</span><br>• <b>Gorseval</b> — 2 pull(s) <span class="dc-link">4:41</span><br>• <b>Sabetha</b> — 1 pull(s) <span class="dc-link">5:37</span></p>
+            </div>
+          </div>
+          <figcaption class="mock-note">Illustration with demo data</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SHOWCASE ============ -->
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="showcase-title">What PoW posts in Discord</h2>
+          <p>These are the messages PoW posts in your server before, during and after an event. Select one to see an example.</p>
+        </div>
+
+        <div class="showcase-body" data-tabs>
+          <ul class="showcase-tabs">
+            <li><a href="#show-signups" data-tab><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><b>Sign-ups</b><small>An event post with sign-up buttons and a DM reminder.</small></span></a></li>
+            <li><a href="#show-summary" data-tab><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span><b>Event summary</b><small>Kills, attempts and timings for each wing.</small></span></a></li>
+            <li><a href="#show-analytics" data-tab><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>Analytics</b><small>Downs, deaths, resurrects and failed mechanics.</small></span></a></li>
+            <li><a href="#show-records" data-tab><svg class="icon" aria-hidden="true"><use href="#i-laurel"/></svg><span><b>Awards &amp; records</b><small>Session awards and your best results.</small></span></a></li>
+            <li><a href="#show-year" data-tab><svg class="icon" aria-hidden="true"><use href="#i-year"/></svg><span><b>Yearly stats</b><small>Year-end stats for your whole roster.</small></span></a></li>
+          </ul>
+
+          <div class="showcase-stage">
+            <!-- Each panel holds an illustrative mockup. Swap .dc-window for an <img> to use a real, sanitized screenshot. -->
+            <figure class="show-panel" id="show-signups">
+              <div class="dc-window">
+                <div class="dc-channel"><span class="dc-hash">#</span>raid-signups</div>
+                <div class="dc-msg">
+                  <div class="dc-head">
+                    <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+                    <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+                    <span class="dc-time">Today at 12:04</span>
+                  </div>
+                  <div class="dc-embed" style="--bar:#5865f2">
+                    <p class="dc-embed-title">Event Scheduled: Raid Night — Full Clear</p>
+                    <p><b>Start:</b> Thursday, 3 December 2026 20:30<br><b>Duration:</b> 3h</p>
+                    <p class="dc-field-name">Sign-ups</p>
+                    <p class="dc-list">• Kestrel<br>• Brannoc<br>• Ilsa<br>• Torvin<br>• Maelis<br>• Sefa</p>
+                    <p class="dc-field-name">Unable</p>
+                    <p class="dc-list">• Corvin</p>
+                    <p class="dc-footer">Click the button to sign up. You’ll get a DM 15 minutes before start!</p>
+                  </div>
+                  <div class="dc-buttons">
+                    <span class="dc-btn dc-btn-green">Sign Up</span><span class="dc-btn dc-btn-red">Sign Out</span><span class="dc-btn">Unable</span>
+                  </div>
+                  <div class="dc-buttons">
+                    <span class="dc-btn dc-btn-blurple">Edit</span><span class="dc-btn">Cancel</span><span class="dc-btn">End Now</span>
+                  </div>
+                </div>
+                <div class="dc-dm">
+                  <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+                  <p><b>Direct message from PoW</b><br>Reminder: <b>Raid Night — Full Clear</b> starts at 20:30 (in 15 minutes)</p>
+                </div>
+              </div>
+              <figcaption><b>Sign-ups.</b> Raiders sign up, sign out or mark themselves unable from the event post, and get a DM 15 minutes before start. <span class="mock-note">Illustration with demo data</span></figcaption>
+            </figure>
+
+            <figure class="show-panel" id="show-summary">
+              <div class="dc-window">
+                <div class="dc-channel"><span class="dc-hash">#</span>raid-logs</div>
+                <div class="dc-msg">
+                  <div class="dc-head">
+                    <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+                    <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+                    <span class="dc-time">Today at 23:14</span>
+                  </div>
+                  <div class="dc-embed" style="--bar:#2ecc71">
+                    <p class="dc-embed-title">Event Summary — Raid Night — Full Clear</p>
+                    <p>You killed <b>11</b> bosses (14 tries) during this event.</p>
+                    <div class="dc-cols">
+                      <div><p class="dc-field-name">Session</p><p>Start: Thursday 20:31<br>End: Thursday 23:13</p></div>
+                      <div><p class="dc-field-name">Distribution</p><p>Total: 2h 42m<br>Fight: 1h 49m<br>Wait: 53m</p></div>
+                    </div>
+                    <p class="dc-field-name">Wing 2 — Salvation Pass</p>
+                    <p>• <b>Slothasor</b> — 1 pull(s) <span class="dc-link">4:12</span><br><span class="dc-sub">└ Brannoc — 41'280 DPS</span><br>• <b>Bandit Trio</b> — 1 pull(s) <span class="dc-link">6:55</span><br>• <b>Matthias Gabrel</b> — 3 pull(s) <span class="dc-link">5:21</span><br><span class="dc-sub">└ Sefa — 38'904 DPS</span></p>
+                    <p class="dc-field-name">Wing 4 — Bastion of the Penitent</p>
+                    <p>• <b>Cairn</b> — 1 pull(s) <span class="dc-link">2:47</span><br>• <b>Deimos</b> — 2 pull(s) <span class="dc-miss">no kill</span></p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Event summary.</b> Posted when the event ends: kills versus tries, how the time was spent, and a link to each kill log. <span class="mock-note">Illustration with demo data</span></figcaption>
+            </figure>
+
+            <figure class="show-panel" id="show-analytics">
+              <div class="dc-window">
+                <div class="dc-channel"><span class="dc-hash">#</span>raid-logs</div>
+                <div class="dc-msg">
+                  <div class="dc-head">
+                    <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+                    <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+                    <span class="dc-time">Today at 23:14</span>
+                  </div>
+                  <div class="dc-embed" style="--bar:#9b59b6">
+                    <p class="dc-embed-title">Analytics — Raid Night — Full Clear</p>
+                    <div class="dc-cols">
+                      <div><p class="dc-field-name">Times downed</p>
+                        <table class="dc-table"><tbody><tr><td>Kestrel</td><td>5</td></tr><tr><td>Torvin</td><td>4</td></tr><tr><td>Odran</td><td>2</td></tr></tbody></table></div>
+                      <div><p class="dc-field-name">Times died</p>
+                        <table class="dc-table"><tbody><tr><td>Torvin</td><td>3</td></tr><tr><td>Kestrel</td><td>2</td></tr><tr><td>Yarrow</td><td>1</td></tr></tbody></table></div>
+                    </div>
+                    <div class="dc-cols">
+                      <div><p class="dc-field-name">Ressed others</p>
+                        <table class="dc-table"><tbody><tr><td>Ilsa</td><td>1m 48s</td></tr><tr><td>Maelis</td><td>1m 02s</td></tr></tbody></table></div>
+                      <div><p class="dc-field-name">MasterBreaker</p>
+                        <table class="dc-table"><tbody><tr><td>Sefa</td><td>4'210</td></tr><tr><td>Brannoc</td><td>3'655</td></tr></tbody></table></div>
+                    </div>
+                    <p class="dc-field-name">Failed Mechanics — Vale Guardian</p>
+                    <table class="dc-table dc-table-wide"><tbody><tr><td>Unstable Magic Spike</td><td>Torvin 2, Odran 1</td></tr><tr><td>Distributed Magic</td><td>Kestrel 1</td></tr></tbody></table>
+                    <p class="dc-footer">Metrics from dps.report / Elite Insights JSON</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Analytics.</b> Who went down, who died, who resurrected others, and who failed which mechanics. Each server chooses which mechanics are counted. <span class="mock-note">Illustration with demo data</span></figcaption>
+            </figure>
+
+            <figure class="show-panel" id="show-records">
+              <div class="dc-window">
+                <div class="dc-channel"><span class="dc-hash">#</span>raid-logs</div>
+                <div class="dc-msg">
+                  <div class="dc-head">
+                    <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+                    <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+                    <span class="dc-time">Today at 23:14</span>
+                  </div>
+                  <div class="dc-embed" style="--bar:#2ecc71">
+                    <p class="dc-embed-title">Event Summary — Raid Night — Full Clear</p>
+                    <p class="dc-field-name">Situational Unawareness Award</p>
+                    <p>Torvin — 7 (deaths + failed mechanics)</p>
+                    <p class="dc-field-name">Session stars</p>
+                    <p>Dead Weight: Torvin (3)<br>Horizontal Hero: Kestrel (5)<br>Medic: Ilsa (1m 48s)</p>
+                  </div>
+                  <div class="dc-embed" style="--bar:#f1c40f">
+                    <p class="dc-embed-title">All-Time Best Results</p>
+                    <div class="dc-cols">
+                      <div><p class="dc-field-name">Fastest Clear Time</p><p>Event: <b>Raid Night — Full Clear</b><br>Bosses: 11<br>Time: 1h 49m</p></div>
+                      <div><p class="dc-field-name">Shortest Downtime</p><p>Event: <b>Raid Night — Week 31</b><br>Bosses: 11<br>Time: 41m</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Awards &amp; records.</b> Each summary includes awards, and you can rename them. The Best Results board keeps your fastest clear and shortest downtime, along with a history of beaten records. <span class="mock-note">Illustration with demo data</span></figcaption>
+            </figure>
+
+            <figure class="show-panel" id="show-year">
+              <div class="dc-window">
+                <div class="dc-channel"><span class="dc-hash">#</span>announcements</div>
+                <div class="dc-msg">
+                  <div class="dc-head">
+                    <span class="dc-avatar"><img src="img/pow-logo-96.png" alt="" width="40" height="40"></span>
+                    <span class="dc-author">PoW <span class="dc-tag">APP</span></span>
+                    <span class="dc-time">Today at 21:02</span>
+                  </div>
+                  <div class="dc-embed" style="--bar:#c8a560">
+                    <p class="dc-embed-title">Raid Stats 2026 — Overview</p>
+                    <p class="dc-field-name">Events</p>
+                    <p>total: <b>46</b> · successful: <b>44</b><br>kills: <b>498</b> / pulls: <b>611</b> (<b>82%</b> success)</p>
+                    <p class="dc-field-name">Time</p>
+                    <p>raid time: <b>118h</b> · fight time: <b>79h</b> · waiting around: <b>39h</b></p>
+                  </div>
+                  <div class="dc-embed" style="--bar:#992d22">
+                    <p class="dc-embed-title">Raid Stats 2026 — Encounters</p>
+                    <p class="dc-field-name">Most played</p>
+                    <p><b>1.</b> Vale Guardian — 47 pull(s), 44 kill(s)<br><b>2.</b> Cairn — 45 pull(s), 43 kill(s)<br><b>3.</b> Slothasor — 44 pull(s), 41 kill(s)</p>
+                    <p class="dc-field-name">Fastest kills</p>
+                    <p><b>Vale Guardian</b> — 3:21 <i>(in Raid Night — Week 31)</i><br><b>Cairn</b> — 2:19 <i>(in Raid Night — Week 40)</i></p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Yearly stats.</b> Year-end (or any date range) stats for the whole roster: most-played encounters, fastest kills, deaths, downs and more. <span class="mock-note">Illustration with demo data</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (bento) ============ -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <h2 id="features-title">Features</h2>
+          <p>PoW handles the admin around raid nights, from sign-ups and log collection to keeping records.</p>
+        </div>
+
+        <div class="bento">
+          <article class="tile tile-pipeline">
+            <div class="tile-text">
+              <h3>Automatic log collection</h3>
+              <p>Register a raider's dps.report uploader token, paste a link, or drop a <code>.zevtc</code> file in the event channel. You can combine all three. If several people upload the same pull, it's only counted once.</p>
+            </div>
+            <div class="pipeline" aria-hidden="true">
+              <div class="pipe-src pipe-src-1"><svg class="icon"><use href="#i-key"/></svg>Uploader token</div>
+              <div class="pipe-src pipe-src-2"><svg class="icon"><use href="#i-link"/></svg>dps.report link</div>
+              <div class="pipe-src pipe-src-3"><svg class="icon"><use href="#i-file"/></svg>.zevtc file</div>
+              <svg class="pipe-lines" viewBox="0 0 300 220" preserveAspectRatio="none">
+                <path d="M0 30C150 30 150 110 300 110"/><path d="M0 110H300"/><path d="M0 190C150 190 150 110 300 110"/>
+              </svg>
+              <div class="pipe-core"><img src="img/pow-logo-320.png" alt="" width="72" height="72"><span>Each pull counted once</span></div>
+            </div>
+          </article>
+
+          <article class="tile tile-remind">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <h3>Raid reminders</h3>
+            <p>Everyone who signed up gets a direct message 15 minutes before start.</p>
+            <div class="toast" aria-hidden="true"><b>PoW</b> Raid Night starts in 15 minutes</div>
+          </article>
+
+          <article class="tile tile-alias">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-merge"/></svg>
+            <h3>Alt account merging</h3>
+            <p>Merge alt accounts into a main account, so stats and awards are tracked per player rather than per account.</p>
+            <div class="merge" aria-hidden="true"><span>Kestrel.4821</span><span>Kestrel Alt.9054</span><b>Kestrel.4821</b></div>
+          </article>
+
+          <article class="tile tile-retro">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-rewind"/></svg>
+            <h3>Reviewing old logs</h3>
+            <p>Paste old dps.report links into a retro review to get a one-off summary. It doesn't affect your records.</p>
+            <div class="retro-mini" aria-hidden="true">
+              <span>dps.report/…-20250314-xera</span>
+              <span>dps.report/…-20250314-cairn</span>
+              <b>Finish</b>
+            </div>
+          </article>
+
+          <article class="tile tile-panel">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-panel"/></svg>
+            <h3>Admin panel</h3>
+            <p><code>/admin_panel</code> puts setup, events, stats, aliases and mechanics behind buttons, so you don't need to remember command names.</p>
+            <div class="panel-mini" aria-hidden="true">
+              <span>Setup</span><span>Events</span><span>Uploads</span><span>Stats</span><span>Aliases</span><span>Mechanics</span>
+            </div>
+          </article>
+
+          <article class="tile tile-shield">
+            <svg class="tile-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>Separate data for each server</h3>
+            <p>Each Discord server gets its own events, uploaders, records and settings, never mixed with anyone else's.</p>
+            <div class="iso-mini" aria-hidden="true">
+              <span class="iso-own">Your guild<small>events, records, settings</small></span>
+              <span>Another guild<small>kept separate</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GET STARTED ============ -->
+    <section class="start" id="get-started" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="start-title">Getting started</h2>
+          <p>Five steps from adding the bot to your first tracked event.</p>
+        </div>
+
+        <ol class="route">
+          <li class="route-step">
+            <div class="route-text">
+              <h3>Add PoW to your server</h3>
+              <p>You need <b>Manage Server</b> on your Discord server to add a bot. PoW asks to view channels, send messages (also in threads), embed links, read message history and add reactions.</p>
+              <a class="btn btn-discord" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord</a>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <div class="mini-card"><img src="img/pow-logo-96.png" alt="" width="36" height="36"><span><b>PoW</b><small>wants to join your server</small></span><span class="mini-btn">Authorize</span></div>
+            </div>
+          </li>
+          <li class="route-step">
+            <div class="route-text">
+              <h3>Run <code>/setup</code></h3>
+              <p>Pick the role allowed to run leader commands and your guild's timezone, so the event times you type match your clock. <code>/setup</code> also tells you what's still missing.</p>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <div class="cmd-line"><span class="cmd">/setup</span><span class="opt">raid_leader_role:</span><span class="val">@Raid Leader</span><span class="opt">timezone:</span><span class="val">Europe/Berlin</span></div>
+            </div>
+          </li>
+          <li class="route-step">
+            <div class="route-text">
+              <h3>Give your leaders the role</h3>
+              <p>Most commands need that role. Discord's Administrator permission doesn't bypass it, so give it to admins who run events too.</p>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <div class="role-chips"><span class="role">@Raid Leader</span><span class="member">Brannoc</span><span class="member">Ilsa</span></div>
+            </div>
+          </li>
+          <li class="route-step">
+            <div class="route-text">
+              <h3>Set up log collection</h3>
+              <p>Register the dps.report userToken from an auto-uploader such as PlenBot or arcdps-uploader. Or skip it and post links or <code>.zevtc</code> files in the event channel.</p>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <div class="cmd-line"><span class="cmd">/uploader_add</span><span class="opt">token:</span><span class="val">your userToken</span><span class="opt">label:</span><span class="val">Brannoc</span></div>
+            </div>
+          </li>
+          <li class="route-step">
+            <div class="route-text">
+              <h3>Create your first event</h3>
+              <p>Run <code>/event_panel</code>, press <b>Create Event</b>, fill in name, start and duration, then pick a channel. Sign-ups, log collection and the summary run on their own.</p>
+            </div>
+            <div class="route-visual" aria-hidden="true">
+              <div class="mini-form">
+                <span><small>Event name</small>Raid Night — Full Clear</span>
+                <span><small>Start (YYYY-MM-DD HH:MM)</small>2026-12-03 20:30</span>
+                <span><small>Duration</small>3h</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE TEASER ============ -->
+    <section class="guide-teaser" aria-labelledby="guide-teaser-title">
+      <div class="wrap teaser-inner">
+        <svg class="teaser-icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <div>
+          <h2 id="guide-teaser-title">Guide and command reference</h2>
+          <p>Running events, getting logs into PoW, what happens after an event, and every command grouped by purpose.</p>
+        </div>
+        <ul class="teaser-links">
+          <li><a href="guide.html#running-an-event">Running an event</a></li>
+          <li><a href="guide.html#logs">How logs reach the bot</a></li>
+          <li><a href="guide.html#commands">Command reference</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-aside">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p>Something else? Check the <a href="guide.html">guide</a> or write to <a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is PoW Bot free?</summary>
+            <p>Yes. PoW Bot is free for every server that uses it. Contributions towards hosting costs are optional and don't unlock features.</p>
+          </details>
+          <details>
+            <summary>Who can use the commands?</summary>
+            <p><code>/help</code>, <code>/about</code> and <code>/support</code> work for everyone, and anyone can sign up for events. <code>/setup</code> needs the Manage Server permission. Everything else needs the leader role chosen in <code>/setup</code> (by default a role named <em>Raid Leader</em>).</p>
+          </details>
+          <details>
+            <summary>I'm a server administrator, so why am I told I lack permission?</summary>
+            <p>PoW checks for the configured leader role and doesn't make an exception for Discord's Administrator permission. Give yourself the leader role, or run <code>/setup</code> to choose a role you already have.</p>
+          </details>
+          <details>
+            <summary>The slash commands don't show up yet.</summary>
+            <p>Discord can take a few minutes, and occasionally up to an hour, to show a new bot's commands the first time.</p>
+          </details>
+          <details>
+            <summary>Do raiders need to install anything?</summary>
+            <p>No. A registered uploader token is the most automatic option, but you can also paste dps.report links or drop <code>.zevtc</code> files in the event channel during the event.</p>
+          </details>
+          <details>
+            <summary>What if several people upload the same fight?</summary>
+            <p>It's counted once. When two registered uploaders have the same pull, the one with the lower <code>priority</code> number is kept.</p>
+          </details>
+          <details>
+            <summary>Why are event times off by a few hours?</summary>
+            <p>Event times are read in the timezone set with <code>/setup</code>. Without one, PoW falls back to its own default clock, which may not match yours. Run <code>/setup timezone:</code> with your IANA timezone, for example <code>Europe/Berlin</code> or <code>America/New_York</code>.</p>
+          </details>
+          <details>
+            <summary>I didn't get a reminder DM.</summary>
+            <p>Reminders are sent as direct messages 15 minutes before start. If your Discord privacy settings block DMs from server members, the reminder can't be delivered.</p>
+          </details>
+          <details>
+            <summary>Is my server's data shared with other servers?</summary>
+            <p>No. Each server has its own events, uploaders, records, aliases and mechanics settings. See the <a href="privacy.html">Privacy Policy</a> for what information is processed.</p>
+          </details>
+          <details>
+            <summary>Can I analyze logs from before we used PoW Bot?</summary>
+            <p>Yes. <code>/retro_review</code> analyzes dps.report links of any age without creating records. To attach old logs to an event, use <code>/import_log_event</code>.</p>
+          </details>
+          <details>
+            <summary>How do I remove PoW Bot or my data?</summary>
+            <p>Server administrators can remove PoW Bot from their server at any time. For data requests, see the <a href="privacy.html">Privacy Policy</a> or contact <a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUPPORT ============ -->
+    <section class="support" id="support" aria-labelledby="support-title">
+      <div class="wrap support-inner">
+        <svg class="support-icon" aria-hidden="true"><use href="#i-cup"/></svg>
+        <div class="support-text">
+          <h2 id="support-title">Support PoW</h2>
+          <p>I originally made PoW for my own raid group. Over time I expanded it so other communities could use it too, and it's still free for everyone. It runs on a paid server, though, so if PoW is useful to your group and you'd like to help, a contribution on Ko-fi goes towards the hosting costs.</p>
+          <p class="fine">Contributions are voluntary and don't buy features, gameplay advantages or guaranteed availability.</p>
+        </div>
+        <a class="btn btn-gold" href="https://ko-fi.com/gw2powbot"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>Support on Ko-fi</a>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale-art" aria-hidden="true">
+        <svg viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="finale-ridge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#141d33"/><stop offset="1" stop-color="#05070d"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(800 330)" fill="none" stroke="#c8a560">
+            <circle r="410" stroke-opacity=".12" stroke-dasharray="90 26 6 26"/>
+            <circle r="372" stroke-opacity=".3"/>
+            <circle r="360" stroke-opacity=".38" stroke-width="5" stroke-dasharray="1.5 16"/>
+            <circle r="300" stroke-opacity=".1"/>
+          </g>
+          <path fill="url(#finale-ridge)" d="M0 560 140 520 260 544 380 498 500 536 640 506 800 548 960 500 1100 538 1240 504 1380 532 1600 498V640H0Z"/>
+        </svg>
+      </div>
+      <div class="wrap finale-inner">
+        <img class="finale-trophy" src="img/pow-logo-320.png" alt="" width="160" height="160" loading="lazy">
+        <h2 id="finale-title">Add PoW to your Discord server</h2>
+        <p>Add the bot, run <code>/setup</code> and create your first event. The guide covers the rest.</p>
+        <div class="hero-actions finale-actions">
+          <a class="btn btn-discord btn-large" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord</a>
+          <a class="btn btn-gold-ghost btn-large" href="guide.html">Read the guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="36" height="36">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="https://ko-fi.com/gw2powbot">Ko-fi</a></li>
+          <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
+        </ul>
+      </nav>
+      <p class="disclaimer">PoW Bot is an independent project and is not affiliated with, endorsed by, or operated by Discord Inc., ArenaNet or NCSOFT.</p>
+    </div>
+  </footer>
+</body>
+</html>

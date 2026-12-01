@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide &amp; command reference — PoW Bot</title>
+  <meta name="description" content="How to set up PoW Bot, run Guild Wars 2 raid events and collect dps.report logs, plus every slash command grouped by purpose.">
+  <link rel="canonical" href="https://alykill.github.io/powbot-legal/guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PoW Bot">
+  <meta property="og:title" content="PoW Bot guide &amp; command reference">
+  <meta property="og:description" content="Setup, event workflows, log sources and every PoW Bot command.">
+  <meta property="og:url" content="https://alykill.github.io/powbot-legal/guide.html">
+  <meta property="og:image" content="https://alykill.github.io/powbot-legal/img/pow-logo-512.png">
+  <meta property="og:image:alt" content="PoW Bot logo: a gold trophy with laurels">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-guide no-hero">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="42" height="42">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          <li><a href="./#showcase">Showcase</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#get-started">Get started</a></li>
+          <li><a href="guide.html" aria-current="page">Guide</a></li>
+          <li><a href="./#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-discord btn-compact" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
+      </a>
+      <details class="nav-mobile">
+        <summary aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav aria-label="Main (mobile)">
+          <ul>
+            <li><a href="./#showcase">Showcase</a></li>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#get-started">Get started</a></li>
+            <li><a href="guide.html" aria-current="page">Guide</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+            <li><a href="./#support">Support</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="guide-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">PoW Bot</a> / Guide</p>
+        <h1>Guide &amp; command reference</h1>
+        <p>How to set up PoW, run events and get your logs in, plus every command grouped by purpose.</p>
+      </div>
+    </div>
+
+    <div class="wrap guide-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#setup">Setting up</a></li>
+          <li><a href="#running-an-event">Running an event</a></li>
+          <li><a href="#logs">How logs reach the bot</a></li>
+          <li><a href="#after-the-event">After the event</a></li>
+          <li><a href="#retro">Reviewing old logs</a></li>
+          <li><a href="#examples">Command examples</a></li>
+          <li><a href="#commands">Command reference</a></li>
+        </ul>
+      </nav>
+
+      <article class="doc">
+        <section id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Setting up</h2>
+          <ol>
+            <li><strong>Add PoW Bot to your server</strong> with the <a href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">Add to Discord</a> link. Discord requires the <strong>Manage Server</strong> permission to add a bot. PoW asks to view channels, send messages (including in threads), embed links, read message history and add reactions.</li>
+            <li><strong>Run <code>/setup</code></strong> (needs Manage Server) and choose:
+              <ul>
+                <li><code>raid_leader_role</code>: the role allowed to run leader commands. Defaults to a role named <em>Raid Leader</em>.</li>
+                <li><code>timezone</code>: an IANA timezone such as <code>Europe/Berlin</code>, used for the event times you type.</li>
+              </ul>
+              <code>/setup</code> also shows what's still missing, such as the leader role or an uploader.</li>
+            <li><strong>Give your leaders the role.</strong> Most commands require it, and Discord's Administrator permission does not bypass this check.</li>
+            <li><strong>Choose how logs reach the bot.</strong> See <a href="#logs">How logs reach the bot</a>.</li>
+            <li><strong>Create your first event</strong> with <code>/event_panel</code>.</li>
+          </ol>
+          <div class="callout">
+            <p><strong>Set a timezone.</strong> Without one, PoW reads the times you type using its own default clock, which may not match your guild's. Setting it once with <code>/setup</code> avoids events starting hours early or late.</p>
+          </div>
+          <div class="callout">
+            <p><strong>Commands not showing yet?</strong> Discord can take a few minutes, and occasionally up to an hour, to show a new bot's slash commands the first time.</p>
+          </div>
+        </section>
+
+        <section id="running-an-event" aria-labelledby="event-title">
+          <h2 id="event-title">Running an event</h2>
+          <ol>
+            <li>Run <code>/event_panel</code> and press <strong>Create Event</strong>.</li>
+            <li>Fill in the event name, start time (<code>YYYY-MM-DD HH:MM</code>), duration (for example <code>2h30m</code> or <code>45m</code>) and, optionally, role names to mention.</li>
+            <li>Pick a channel for the sign-up post and, optionally, a separate channel for the summary and analytics. Threads work too.</li>
+            <li>Raiders use <strong>Sign Up</strong>, <strong>Sign Out</strong> or <strong>Unable</strong> on the event post. Signed-up members get a DM reminder 15 minutes before start.</li>
+            <li>The post also has <strong>Edit</strong>, <strong>Cancel</strong> and <strong>End Now</strong> buttons for managing the event.</li>
+          </ol>
+          <div class="callout">
+            <p>The form remembers your previous name, time, duration, mentions and channels, so recurring raids take only a few clicks.</p>
+          </div>
+        </section>
+
+        <section id="logs" aria-labelledby="logs-title">
+          <h2 id="logs-title">How logs reach the bot</h2>
+          <p>Use whichever fits your group. All three can be mixed without counting a fight twice.</p>
+          <h3>Registered uploader tokens</h3>
+          <p>A log-uploading tool such as PlenBot Log Uploader or arcdps-uploader sends your <code>.zevtc</code> files to dps.report using a <em>userToken</em>. Register that token once with <code>/uploader_add</code>. During an event, PoW checks dps.report for new logs from each registered token about once a minute.</p>
+          <p>Register several raiders' tokens if you like. <code>priority</code> (lower wins) decides whose copy is kept when two people upload the same pull. Manage the list with <code>/uploader_list</code> and <code>/uploader_remove</code>.</p>
+          <h3>Paste a dps.report link</h3>
+          <p>Post a dps.report link in the event channel during the event. A checkmark reaction means it was accepted; a recycling reaction means that fight was already recorded.</p>
+          <h3>Drop a log file</h3>
+          <p>Drag a <code>.zevtc</code> or <code>.evtc</code> file into the event channel and PoW uploads it to dps.report for you.</p>
+        </section>
+
+        <section id="after-the-event" aria-labelledby="after-title">
+          <h2 id="after-title">After the event</h2>
+          <ul>
+            <li>An <strong>Event Summary</strong> and <strong>Analytics</strong> are posted automatically: kills versus tries, timings, session awards, downs, deaths, resurrects and failed mechanics.</li>
+            <li><code>/manage_events</code> lists past events, re-posts summaries and shows best results and attendance.</li>
+            <li><code>/award_names</code> renames the award categories; past events are re-rendered to match.</li>
+            <li><code>/publish_stats</code> posts year-end (or custom date range) stats for your roster.</li>
+          </ul>
+        </section>
+
+        <section id="retro" aria-labelledby="retro-title">
+          <h2 id="retro-title">Reviewing old logs</h2>
+          <p>Run <code>/retro_review</code>, paste dps.report links of any age in the channel, then press <strong>Finish</strong> to get a Summary and Analytics. Retro reviews are separate from event tracking: they don't create records, don't affect year-end stats and aren't stored.</p>
+          <p>To attach old logs to an existing event instead, use <code>/import_log_event</code>.</p>
+        </section>
+
+        <section id="examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">Command examples</h2>
+          <div class="example">
+            <span class="example-label">First-time setup</span>
+            <pre><code>/setup raid_leader_role:@Raid Leader timezone:Europe/Berlin</code></pre>
+          </div>
+          <div class="example">
+            <span class="example-label">Register a raider's uploader token</span>
+            <pre><code>/uploader_add token:&lt;dps.report userToken&gt; label:Brannoc priority:1</code></pre>
+          </div>
+          <div class="example">
+            <span class="example-label">Merge an alt account into a main account</span>
+            <pre><code>/alias_add alias:Kestrel Alt.9054 canonical:Kestrel.4821</code></pre>
+          </div>
+          <div class="example">
+            <span class="example-label">Attendance for the first half of the year</span>
+            <pre><code>/attendance from_date:2026-01-01 to_date:2026-06-30</code></pre>
+          </div>
+          <div class="example">
+            <span class="example-label">Year-end stats</span>
+            <pre><code>/publish_stats year:2026</code></pre>
+          </div>
+        </section>
+
+        <section id="commands" aria-labelledby="commands-title">
+          <h2 id="commands-title">Command reference</h2>
+          <p>Type <code>/help</code> in Discord for the live list. Unless marked otherwise, commands require your server's leader role.</p>
+
+          <div class="cmd-filter">
+            <label for="cmd-filter">Find a command</label>
+            <input id="cmd-filter" type="search" placeholder="e.g. alias, uploader, stats" autocomplete="off">
+            <p class="cmd-filter-empty" id="cmd-filter-empty" hidden>No command matches that search.</p>
+          </div>
+
+          <details class="cmd-group" open>
+            <summary>Everyone <span class="who">Anyone</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/help</code></dt><dd>List every command with its description.</dd></div>
+              <div><dt><code>/about</code></dt><dd>What PoW Bot is and how to get started.</dd></div>
+              <div><dt><code>/support</code></dt><dd>How to support the bot's hosting costs.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Setup <span class="who">Manage Server</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/setup</code></dt><dd>Set the leader role and event timezone, and see what's still missing.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Events <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/event_panel</code></dt><dd>Create a new event.</dd></div>
+              <div><dt><code>/manage_events</code></dt><dd>List events, show or re-post a summary, publish stats, view attendance or best results.</dd></div>
+              <div><dt><code>/admin_panel</code></dt><dd>One interactive panel for setup, events, uploads, stats, aliases, mechanics, awards and status.</dd></div>
+              <div><dt><code>/retro_review</code></dt><dd>Analyze old dps.report links outside of any event.</dd></div>
+              <div><dt><code>/reprocess_pending</code></dt><dd>Process the pending-uploads queue now.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Log ingestion <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/uploader_add</code></dt><dd>Register a dps.report userToken to check during events.</dd></div>
+              <div><dt><code>/uploader_list</code></dt><dd>List registered uploaders (tokens masked) and their priority.</dd></div>
+              <div><dt><code>/uploader_remove</code></dt><dd>Remove a registered uploader by label.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Stats &amp; records <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/attendance</code></dt><dd>Participants and how many events each attended over a date range.</dd></div>
+              <div><dt><code>/publish_stats</code></dt><dd>Publish year-end or custom date-range raid stats.</dd></div>
+              <div><dt><code>/best_config</code></dt><dd>Show or change the best-record rules.</dd></div>
+              <div><dt><code>/best_history</code></dt><dd>Show archived (displaced) best records.</dd></div>
+              <div><dt><code>/backfill_durations</code></dt><dd>Fetch fight durations for older logs, enabling time-based stats.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Configuration <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/bot_config</code></dt><dd>View or change this server's settings.</dd></div>
+              <div><dt><code>/award_names</code></dt><dd>Show or rename the award categories used in summaries.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Player aliases <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/alias_list</code></dt><dd>List account aliases.</dd></div>
+              <div><dt><code>/alias_add</code></dt><dd>Merge an alt account's stats into a main account.</dd></div>
+              <div><dt><code>/alias_remove</code></dt><dd>Remove an alias.</dd></div>
+              <div><dt><code>/alias_rename_canonical</code></dt><dd>Rename a main account, for example after a GW2 account rename.</dd></div>
+              <div><dt><code>/alias_preview</code></dt><dd>Preview how two accounts' stats would merge, without changing anything.</dd></div>
+              <div><dt><code>/alias_merge</code></dt><dd>Merge one player identity into another, with a preview step.</dd></div>
+              <div><dt><code>/alias_rebuild_stats</code></dt><dd>Re-render a posted event after alias changes.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Mechanics &amp; scoring <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/mechanics_list</code></dt><dd>List tracked mechanics and whether they count.</dd></div>
+              <div><dt><code>/mechanics_toggle</code></dt><dd>Include or exclude a mechanic from statistics (applies retroactively).</dd></div>
+              <div><dt><code>/mechanics_feature</code></dt><dd>Mark or unmark a mechanic as featured.</dd></div>
+              <div><dt><code>/mechanics_discovered</code></dt><dd>Show mechanics seen in logs that aren't tracked yet.</dd></div>
+              <div><dt><code>/mechanics_add_discovered</code></dt><dd>Start tracking a discovered mechanic.</dd></div>
+              <div><dt><code>/mechanics_edit</code></dt><dd>Edit how a tracked mechanic is counted.</dd></div>
+              <div><dt><code>/mechanics_reset</code></dt><dd>Remove mechanic overrides and restore the defaults.</dd></div>
+              <div><dt><code>/reenrich</code></dt><dd>Re-extract metrics from stored logs after a mechanics change.</dd></div>
+              <div><dt><code>/score_weights</code></dt><dd>Show this server's fail-score point weights.</dd></div>
+              <div><dt><code>/score_weight</code></dt><dd>Set points per occurrence for deaths, downs or a mechanic.</dd></div>
+            </dl>
+          </details>
+
+          <details class="cmd-group">
+            <summary>Recovery &amp; repair <span class="who">Leader role</span></summary>
+            <dl class="cmd-list">
+              <div><dt><code>/import_log_event</code></dt><dd>Attach dps.report links to an event and post its Summary and Analytics.</dd></div>
+              <div><dt><code>/upload_status</code></dt><dd>Show upload and processing status for each log in an event.</dd></div>
+              <div><dt><code>/retry_failed_uploads</code></dt><dd>Retry an event's failed uploads now.</dd></div>
+              <div><dt><code>/rebuild_metrics</code></dt><dd>Recalculate an event's metrics and optionally re-post its embeds.</dd></div>
+              <div><dt><code>/refresh_event_embeds</code></dt><dd>Update an event's posted summary and analytics in place.</dd></div>
+            </dl>
+          </details>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="36" height="36">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="https://ko-fi.com/gw2powbot">Ko-fi</a></li>
+          <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
+        </ul>
+      </nav>
+      <p class="disclaimer">PoW Bot is an independent project and is not affiliated with, endorsed by, or operated by Discord Inc., ArenaNet or NCSOFT.</p>
+    </div>
+  </footer>
+</body>
+</html>

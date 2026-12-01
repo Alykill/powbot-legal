@@ -1,0 +1,33 @@
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Source artwork (the site uses the optimised copies in img/)
+/PoW_new_logo.png
+/*.png
+/*.psd
+
+# Internal notes and plans (kept outside this public repository)
+/POW_WEBSITE_DEVELOPMENT_PLAN.md
+/*_PLAN.md
+/*_NOTES.md
+
+# Browser automation output and screenshots
+.playwright-mcp/
+/screenshots/
+
+# Temporary and local build files
+*.tmp
+*.log
+*~
+_site/
+.jekyll-cache/
+.sass-cache/
+__pycache__/
+.venv/
+node_modules/
+.env

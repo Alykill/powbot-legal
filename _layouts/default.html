@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-legal no-hero">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="42" height="42">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          <li><a href="./#showcase">Showcase</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#get-started">Get started</a></li>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="./#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-discord btn-compact" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
+      </a>
+      <details class="nav-mobile">
+        <summary aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav aria-label="Main (mobile)">
+          <ul>
+            <li><a href="./#showcase">Showcase</a></li>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#get-started">Get started</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+            <li><a href="./#support">Support</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="legal-main">
+    <div class="wrap legal-top">
+      <p class="crumbs"><a href="./">PoW Bot</a> / Legal</p>
+      <nav class="legal-switch" aria-label="Legal documents">
+        <a href="terms.html"{% if page.url contains 'terms' %} aria-current="page"{% endif %}>Terms of Service</a>
+        <a href="privacy.html"{% if page.url contains 'privacy' %} aria-current="page"{% endif %}>Privacy Policy</a>
+      </nav>
+    </div>
+    <div class="wrap legal-layout">
+      <nav class="toc legal-toc" aria-label="Sections" hidden>
+        <p>Sections</p>
+        <ul></ul>
+      </nav>
+      <article class="doc legal-doc">
+        {{ content }}
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="36" height="36">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="https://ko-fi.com/gw2powbot">Ko-fi</a></li>
+          <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
+        </ul>
+      </nav>
+      <p class="disclaimer">PoW Bot is an independent project and is not affiliated with, endorsed by, or operated by Discord Inc., ArenaNet or NCSOFT.</p>
+    </div>
+  </footer>
+</body>
+</html>
