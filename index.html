@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoW Bot — Guild Wars 2 raid companion for Discord</title>
+  <meta name="description" content="PoW Bot schedules Guild Wars 2 raid events with sign-ups and reminders, collects dps.report logs automatically and posts summaries, analytics, records and yearly stats in Discord.">
+  <link rel="canonical" href="https://alykill.github.io/powbot-legal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PoW Bot">
+  <meta property="og:title" content="PoW Bot — Guild Wars 2 raid companion for Discord">
+  <meta property="og:description" content="Event sign-ups, automatic dps.report log collection, end-of-event summaries, analytics and yearly stats for your Guild Wars 2 Discord community.">
+  <meta property="og:url" content="https://alykill.github.io/powbot-legal/">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="PoW Bot home">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span>PoW&nbsp;Bot</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#guide">Guide</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+      <!-- OWNER: replace every "#invite-link-pending" with the verified Discord invite URL before publishing. -->
+      <a class="btn btn-primary btn-small header-cta" href="#invite-link-pending">Add to Discord</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">Guild Wars 2 &middot; Discord bot</p>
+        <h1>Run your raids. PoW&nbsp;Bot keeps the score.</h1>
+        <p class="lead">
+          PoW Bot schedules your Guild Wars 2 events with sign-ups and reminders, collects your
+          squad's combat logs from dps.report automatically, and posts summaries, analytics and
+          records when the event ends.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#invite-link-pending">Add to Discord</a>
+          <a class="btn btn-ghost" href="#getting-started">Setup guide</a>
+        </div>
+        <p class="hero-note">Free to use &middot; Each server's data is kept separate</p>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">What PoW Bot does</h2>
+        <p class="section-intro">Everything a raid night needs, from the sign-up post to the end-of-year stats.</p>
+        <ul class="feature-grid">
+          <li class="card">
+            <h3>Events &amp; sign-ups</h3>
+            <p>Create an event from a short form. Members sign up, sign out or mark themselves
+              unable with one click, and signed-up members get a DM reminder 15&nbsp;minutes before start.</p>
+          </li>
+          <li class="card">
+            <h3>Automatic log collection</h3>
+            <p>Logs arrive from a registered dps.report uploader token, a pasted dps.report link or a
+              dropped <code>.zevtc</code> file. If several people upload the same pull, it is only counted once.</p>
+          </li>
+          <li class="card">
+            <h3>End-of-event summary</h3>
+            <p>When the event ends, PoW Bot posts kills versus total attempts per encounter, session
+              awards and callouts for any new records.</p>
+          </li>
+          <li class="card">
+            <h3>Analytics</h3>
+            <p>Downs, deaths, resurrects, boss DPS and failed mechanics for the squad. Each server
+              chooses which mechanics count towards its statistics.</p>
+          </li>
+          <li class="card">
+            <h3>Records &amp; yearly stats</h3>
+            <p>A Best Results board for most kills, fastest clear and shortest downtime, attendance
+              reports, and year-end stats for your whole roster. Alt accounts can be merged into one player.</p>
+          </li>
+          <li class="card">
+            <h3>Retro review &amp; admin panel</h3>
+            <p>Analyze old dps.report logs without touching your records, and manage the bot from a
+              single interactive panel instead of remembering command names.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="getting-started" aria-labelledby="start-title">
+      <div class="container">
+        <h2 id="start-title">Getting started</h2>
+        <p class="section-intro">Five steps from invite to your first tracked event.</p>
+        <ol class="steps">
+          <li>
+            <h3>Add PoW Bot to your server</h3>
+            <p>Use the <a href="#invite-link-pending">Add to Discord</a> link and pick your server.
+              Discord requires the <strong>Manage Server</strong> permission to add a bot. PoW Bot asks
+              for View Channels, Send Messages, Embed Links, Read Message History and Add Reactions.</p>
+            <p class="note">Slash commands can take a few minutes to appear, and occasionally up to an hour the first time.</p>
+          </li>
+          <li>
+            <h3>Run <code>/setup</code></h3>
+            <p>Someone with <strong>Manage Server</strong> runs <code>/setup</code> and chooses:</p>
+            <ul>
+              <li><code>raid_leader_role</code>: the role allowed to run leader commands (defaults to a role named <em>Raid Leader</em>).</li>
+              <li><code>timezone</code>: an IANA timezone such as <code>Europe/Berlin</code>, used for the event times you type.
+                If left unset, times are read using the bot's server clock (typically UTC).</li>
+            </ul>
+            <p><code>/setup</code> also shows what is still missing, such as the leader role or an uploader.</p>
+          </li>
+          <li>
+            <h3>Give your leaders the role</h3>
+            <p>Most commands require the configured leader role. Discord's Administrator permission
+              does <strong>not</strong> bypass this check, so give the role to administrators who run events too.</p>
+          </li>
+          <li>
+            <h3>Choose how logs reach the bot</h3>
+            <p>The most hands-off option is to register a dps.report <em>userToken</em> from an auto-uploader
+              (for example PlenBot Log Uploader or arcdps-uploader):</p>
+            <pre><code>/uploader_add token:&lt;your dps.report userToken&gt; label:YourName priority:1</code></pre>
+            <p>You can also skip this and post dps.report links or <code>.zevtc</code> files in the event
+              channel during the event. See <a href="#logs">How logs reach the bot</a>.</p>
+          </li>
+          <li>
+            <h3>Create your first event</h3>
+            <p>Run <code>/event_panel</code> and press <strong>Create Event</strong>. Sign-ups, log collection
+              and the end-of-event summary then run on their own.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <h2 id="guide-title">Usage guide</h2>
+        <p class="section-intro">Common workflows for leaders and raiders.</p>
+
+        <div class="guide-grid">
+          <article class="card">
+            <h3>Running an event</h3>
+            <ol>
+              <li>Run <code>/event_panel</code> and press <strong>Create Event</strong>.</li>
+              <li>Fill in the event name, start time (<code>YYYY-MM-DD HH:MM</code>), duration (for example
+                <code>2h30m</code> or <code>45m</code>) and, optionally, role names to mention.</li>
+              <li>Pick a channel for the sign-up post and, optionally, a separate channel for the summary
+                and analytics. Threads work too.</li>
+              <li>Raiders use <strong>Sign Up</strong>, <strong>Sign Out</strong> or <strong>Unable</strong> on the event post.</li>
+              <li>The post also has <strong>Edit</strong>, <strong>Cancel</strong> and <strong>End Now</strong> buttons for managing the event.</li>
+            </ol>
+            <p class="note">The form remembers your previous name, time, duration, mentions and channels, so recurring raids take only a few clicks.</p>
+          </article>
+
+          <article class="card" id="logs">
+            <h3>How logs reach the bot</h3>
+            <ul>
+              <li><strong>Registered uploader tokens</strong>: during an event, PoW Bot checks dps.report for new
+                logs from each registered token about once a minute. Register several raiders' tokens if you like;
+                <code>priority</code> (lower wins) decides whose copy is kept when two people upload the same pull.</li>
+              <li><strong>Paste a dps.report link</strong> in the event channel during the event. A checkmark
+                reaction means it was accepted, &#9851;&#65039; means that fight was already recorded.</li>
+              <li><strong>Drop a <code>.zevtc</code> or <code>.evtc</code> file</strong> in the event channel and
+                PoW Bot uploads it to dps.report for you.</li>
+            </ul>
+            <p class="note">All three methods can be mixed without counting a fight twice.</p>
+          </article>
+
+          <article class="card">
+            <h3>After the event</h3>
+            <ul>
+              <li>An <strong>Event Summary</strong> and <strong>Analytics</strong> are posted automatically.</li>
+              <li><code>/manage_events</code> lists past events, re-posts summaries and shows best results and attendance.</li>
+              <li><code>/award_names</code> renames the award categories; past events are re-rendered to match.</li>
+              <li><code>/publish_stats</code> posts year-end (or custom date range) stats for your roster.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Reviewing old logs</h3>
+            <p>Run <code>/retro_review</code>, paste dps.report links of any age in the channel, then press
+              <strong>Finish</strong> to get a Summary and Analytics. Retro reviews are separate from event
+              tracking: they don't create records, don't affect year-end stats and aren't stored.</p>
+          </article>
+        </div>
+
+        <h3 class="subhead" id="commands">Command reference</h3>
+        <p>Type <code>/help</code> in Discord for the full list. Unless marked otherwise, commands require your
+          server's leader role.</p>
+
+        <div class="command-groups">
+          <details open>
+            <summary>Everyone</summary>
+            <dl class="cmds">
+              <dt><code>/help</code></dt><dd>List every command with its description.</dd>
+              <dt><code>/about</code></dt><dd>What PoW Bot is and how to get started.</dd>
+              <dt><code>/support</code></dt><dd>How to support the bot's hosting costs.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Setup <span class="tag">Manage Server</span></summary>
+            <dl class="cmds">
+              <dt><code>/setup</code></dt><dd>Set the leader role and event timezone, and see what's still missing.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Events</summary>
+            <dl class="cmds">
+              <dt><code>/event_panel</code></dt><dd>Create a new event.</dd>
+              <dt><code>/manage_events</code></dt><dd>List events, show or re-post a summary, publish stats, view attendance or best results.</dd>
+              <dt><code>/admin_panel</code></dt><dd>One interactive panel for setup, events, uploads, stats, aliases, mechanics, awards and status.</dd>
+              <dt><code>/retro_review</code></dt><dd>Analyze old dps.report links outside of any event.</dd>
+              <dt><code>/reprocess_pending</code></dt><dd>Process the pending-uploads queue now.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Log ingestion</summary>
+            <dl class="cmds">
+              <dt><code>/uploader_add</code></dt><dd>Register a dps.report userToken to check during events.</dd>
+              <dt><code>/uploader_list</code></dt><dd>List registered uploaders (tokens masked) and their priority.</dd>
+              <dt><code>/uploader_remove</code></dt><dd>Remove a registered uploader by label.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Stats &amp; records</summary>
+            <dl class="cmds">
+              <dt><code>/attendance</code></dt><dd>Participants and how many events each attended over a date range.</dd>
+              <dt><code>/publish_stats</code></dt><dd>Publish year-end or custom date-range raid stats.</dd>
+              <dt><code>/best_config</code></dt><dd>Show or change the best-record rules.</dd>
+              <dt><code>/best_history</code></dt><dd>Show archived (displaced) best records.</dd>
+              <dt><code>/backfill_durations</code></dt><dd>Fetch fight durations for older logs, enabling time-based stats.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Configuration</summary>
+            <dl class="cmds">
+              <dt><code>/bot_config</code></dt><dd>View or change this server's settings.</dd>
+              <dt><code>/award_names</code></dt><dd>Show or rename the award categories used in summaries.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Player aliases</summary>
+            <dl class="cmds">
+              <dt><code>/alias_list</code></dt><dd>List account aliases.</dd>
+              <dt><code>/alias_add</code></dt><dd>Merge an alt account's stats into a main account.</dd>
+              <dt><code>/alias_remove</code></dt><dd>Remove an alias.</dd>
+              <dt><code>/alias_rename_canonical</code></dt><dd>Rename a main account, for example after a GW2 account rename.</dd>
+              <dt><code>/alias_preview</code></dt><dd>Preview how two accounts' stats would merge, without changing anything.</dd>
+              <dt><code>/alias_merge</code></dt><dd>Merge one player identity into another, with a preview step.</dd>
+              <dt><code>/alias_rebuild_stats</code></dt><dd>Re-render a posted event after alias changes.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Mechanics &amp; scoring</summary>
+            <dl class="cmds">
+              <dt><code>/mechanics_list</code></dt><dd>List tracked mechanics and whether they count.</dd>
+              <dt><code>/mechanics_toggle</code></dt><dd>Include or exclude a mechanic from statistics (applies retroactively).</dd>
+              <dt><code>/mechanics_feature</code></dt><dd>Mark or unmark a mechanic as featured.</dd>
+              <dt><code>/mechanics_discovered</code></dt><dd>Show mechanics seen in logs that aren't tracked yet.</dd>
+              <dt><code>/mechanics_add_discovered</code></dt><dd>Start tracking a discovered mechanic.</dd>
+              <dt><code>/mechanics_edit</code></dt><dd>Edit how a tracked mechanic is counted.</dd>
+              <dt><code>/mechanics_reset</code></dt><dd>Remove mechanic overrides and restore the defaults.</dd>
+              <dt><code>/reenrich</code></dt><dd>Re-extract metrics from stored logs after a mechanics change.</dd>
+              <dt><code>/score_weights</code></dt><dd>Show this server's fail-score point weights.</dd>
+              <dt><code>/score_weight</code></dt><dd>Set points per occurrence for deaths, downs or a mechanic.</dd>
+            </dl>
+          </details>
+
+          <details>
+            <summary>Recovery &amp; repair</summary>
+            <dl class="cmds">
+              <dt><code>/import_log_event</code></dt><dd>Attach dps.report links to an event and post its Summary and Analytics.</dd>
+              <dt><code>/upload_status</code></dt><dd>Show upload and processing status for each log in an event.</dd>
+              <dt><code>/retry_failed_uploads</code></dt><dd>Retry an event's failed uploads now.</dd>
+              <dt><code>/rebuild_metrics</code></dt><dd>Recalculate an event's metrics and optionally re-post its embeds.</dd>
+              <dt><code>/refresh_event_embeds</code></dt><dd>Update an event's posted summary and analytics in place.</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is PoW Bot free?</summary>
+            <p>Yes. PoW Bot is free for every server that uses it. Contributions towards hosting costs are
+              optional and don't unlock features. See <a href="#support">Support</a>.</p>
+          </details>
+          <details>
+            <summary>Who can use the commands?</summary>
+            <p><code>/help</code>, <code>/about</code> and <code>/support</code> work for everyone, and anyone can
+              sign up for events. <code>/setup</code> needs the Manage Server permission. Everything else needs the
+              leader role chosen in <code>/setup</code> (by default a role named <em>Raid Leader</em>).</p>
+          </details>
+          <details>
+            <summary>I'm a server administrator, so why am I told I lack permission?</summary>
+            <p>PoW Bot checks for the configured leader role and doesn't make an exception for Discord's
+              Administrator permission. Give yourself the leader role, or run <code>/setup</code> to choose a role you already have.</p>
+          </details>
+          <details>
+            <summary>The slash commands don't show up yet.</summary>
+            <p>Discord can take a few minutes, and occasionally up to an hour, to show a new bot's commands
+              the first time.</p>
+          </details>
+          <details>
+            <summary>Do raiders need to install anything?</summary>
+            <p>No. A registered uploader token is the most automatic option, but you can also paste dps.report
+              links or drop <code>.zevtc</code> files in the event channel during the event.</p>
+          </details>
+          <details>
+            <summary>What if several people upload the same fight?</summary>
+            <p>It's counted once. When two registered uploaders have the same pull, the one with the lower
+              <code>priority</code> number is kept.</p>
+          </details>
+          <details>
+            <summary>Why are event times off by a few hours?</summary>
+            <p>Event times are read in the timezone set with <code>/setup</code>. If none is set, the bot's server
+              clock (typically UTC) is used. Run <code>/setup timezone:</code> with your IANA timezone, for example
+              <code>Europe/Berlin</code> or <code>America/New_York</code>.</p>
+          </details>
+          <details>
+            <summary>I didn't get a reminder DM.</summary>
+            <p>Reminders are sent as direct messages 15 minutes before start. If your Discord privacy settings
+              block DMs from server members, the reminder can't be delivered.</p>
+          </details>
+          <details>
+            <summary>Is my server's data shared with other servers?</summary>
+            <p>No. Each server has its own events, uploaders, records, aliases and mechanics settings. See the
+              <a href="privacy.html">Privacy Policy</a> for what information is processed.</p>
+          </details>
+          <details>
+            <summary>Can I analyze logs from before we used PoW Bot?</summary>
+            <p>Yes. <code>/retro_review</code> analyzes dps.report links of any age without creating records.
+              To attach old logs to an event, use <code>/import_log_event</code>.</p>
+          </details>
+          <details>
+            <summary>How do I remove PoW Bot or my data?</summary>
+            <p>Server administrators can remove PoW Bot from their server at any time. For data requests,
+              see the <a href="privacy.html">Privacy Policy</a> or contact
+              <a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="container narrow support">
+        <h2 id="support-title">Support PoW Bot</h2>
+        <p>PoW Bot is an independent project. It's free for every guild that uses it, but the server it runs on
+          isn't. If the bot has been useful to your raids, a small contribution helps keep it online.</p>
+        <div class="cta-row cta-center">
+          <a class="btn btn-primary" href="https://ko-fi.com/gw2powbot">Support on Ko-fi</a>
+          <a class="btn btn-ghost" href="#invite-link-pending">Add to Discord</a>
+        </div>
+        <p class="note">Contributions are voluntary and don't purchase features, gameplay advantages or guaranteed availability.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Legal and contact">
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
+        </ul>
+      </nav>
+      <p>PoW Bot is an independent project and is not affiliated with, endorsed by, or operated by
+        Discord Inc., ArenaNet or NCSOFT.</p>
+    </div>
+  </footer>
+</body>
+</html>
