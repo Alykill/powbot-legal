@@ -129,14 +129,14 @@
             <li><strong>ArcDPS</strong>, the combat-log add-on many raiders already use, installed by at least one person in the squad. It records boss encounters and saves the logs to <code class="path">Documents\Guild Wars 2\addons\arcdps\arcdps.cbtlogs</code> by default.</li>
             <li><strong>An uploader tool</strong> that sends each new log to dps.report automatically, using a dps.report <em>userToken</em>. See <a href="#uploaders">Uploader tools</a> below.</li>
             <li><strong>That userToken registered in PoW</strong> with <code>/uploader_add</code>.</li>
-            <li><strong>A PoW event.</strong> Logs are collected for fights that start between 5 minutes before the event and 15 minutes after its end time.</li>
+            <li><strong>A PoW event.</strong> Logs are collected while the event is running. At the end time, PoW does one last check and posts the summary, so set a duration that covers your whole raid, or press <strong>End Now</strong> when you're done.</li>
           </ul>
 
           <h3 id="uploaders">Uploader tools</h3>
           <p>Any tool that uploads to dps.report with a userToken works. Two common options:</p>
           <ul>
             <li><strong><a href="https://github.com/Plenyx/PlenBotLogUploader/releases">PlenBot Log Uploader</a></strong> (Windows app). It uploads new logs to dps.report as soon as ArcDPS saves them, and can also upload to GW2 Wingman. Its developer stopped working on it in October 2026, but the last release still works. Your token is under <em>Main settings &rarr; dps.report settings &rarr; DPS.report user tokens</em>, where you can also add one with <em>Add a new user token</em>.</li>
-            <li><strong><a href="https://github.com/belst/nexus-wingman-uploader/releases">Wingman Uploader</a></strong>, an add-on for the <a href="https://raidcore.gg/Nexus">Nexus</a> add-on loader that uploads from inside the game, with no separate program. It can upload to both dps.report and GW2 Wingman. Install it from the Nexus Addon Library, make sure dps.report uploading is enabled, and set your token as <code>dpsreport_token</code> in <code class="path">&lt;GW2 folder&gt;/addons/wingman-uploader/settings.json</code>.</li>
+            <li><strong><a href="https://github.com/belst/nexus-wingman-uploader/releases">Wingman Uploader</a></strong>, an add-on for the <a href="https://raidcore.gg/Nexus">Nexus</a> add-on loader. It uploads from inside the game, with no separate program, and can upload to both dps.report and GW2 Wingman. Install it from the Nexus Addon Library, make sure dps.report uploading is enabled, and set your token as <code>dpsreport_token</code> in <code class="path">&lt;GW2 folder&gt;/addons/wingman-uploader/settings.json</code>.</li>
           </ul>
           <div class="callout">
             <p><strong>Using the standalone GW2 Wingman uploader?</strong> The <code>wingmanUploader.exe</code> program from the Wingman website uploads to Wingman only, not to dps.report, so PoW can't see those logs. If you want both, use PlenBot or the Nexus add-on with dps.report enabled.</p>
@@ -160,7 +160,7 @@
             <li><strong>Paste a dps.report link</strong> in the event channel during the event.</li>
             <li><strong>Drop a <code>.zevtc</code> or <code>.evtc</code> file</strong> into the event channel, and PoW uploads it to dps.report for you.</li>
           </ul>
-          <p>You can mix all of these: PoW recognises the same fight coming in from different places and counts it once.</p>
+          <p>You can mix all of these: PoW recognizes the same fight coming in from different places and counts it once.</p>
 
           <h3>Checking that it works</h3>
           <ol>
@@ -170,8 +170,8 @@
           </ol>
 
           <h3>When logs are late</h3>
-          <p>dps.report can take a few minutes to process a log, and longer when it's busy. During an event, PoW checks each registered token about once a minute and keeps checking until 10 minutes after the end time. Logs that are still processing are retried in the background. If one arrives after the summary was posted, PoW updates the summary and sends the event's creator a DM.</p>
-          <p>Still missing a fight? Check <code>/upload_status</code>, try <code>/retry_failed_uploads</code>, or add the link yourself with <code>/import_log_event</code>.</p>
+          <p>dps.report can take a few minutes to process a log, and longer when it's busy. During an event, PoW checks each registered token about once a minute, with one last check at the end time. A log that only appears on dps.report after that isn't picked up automatically. Logs PoW already has but that are still processing are retried in the background, and if one finishes after the summary was posted, PoW updates the summary and sends the event's creator a DM.</p>
+          <p>Still missing a fight? Add the link yourself with <code>/import_log_event</code>. <code>/upload_status</code> shows what PoW has, and <code>/retry_failed_uploads</code> retries uploads that failed.</p>
         </section>
 
         <section id="running-an-event" aria-labelledby="event-title">
@@ -224,7 +224,7 @@
             <pre><code>/setup raid_leader_role:@Raid Leader timezone:Europe/Berlin</code></pre>
           </div>
           <div class="example">
-            <span class="example-label">Register a raider's uploader token</span>
+            <span class="example-label">Register a raider's dps.report userToken</span>
             <pre><code>/uploader_add token:&lt;dps.report userToken&gt; label:Brannoc priority:1</code></pre>
           </div>
           <div class="example">
@@ -279,7 +279,7 @@
           </details>
 
           <details class="cmd-group">
-            <summary>Log ingestion <span class="who">Leader role</span></summary>
+            <summary>Log collection <span class="who">Leader role</span></summary>
             <dl class="cmd-list">
               <div><dt><code>/uploader_add</code></dt><dd>Connect someone's dps.report uploads so PoW collects their logs during events.</dd></div>
               <div><dt><code>/uploader_list</code></dt><dd>See which uploaders are connected and their priority (tokens partly hidden).</dd></div>

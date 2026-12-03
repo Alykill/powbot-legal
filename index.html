@@ -379,14 +379,14 @@
       <div class="wrap">
         <div class="section-head section-head-split">
           <h2 id="features-title">Features</h2>
-          <p>The parts of running a raid group that PoW takes off your hands.</p>
+          <p>The parts of running a raid group that PoW takes off your hands, whether you're clearing raid wings, strike missions or fractal challenge modes.</p>
         </div>
 
         <div class="bento">
           <article class="tile tile-pipeline">
             <div class="tile-text">
               <h3>Automatic log collection</h3>
-              <p>Register a raider's dps.report uploader token, paste a link, or drop a <code>.zevtc</code> file in the event channel. Mix and match as you like: PoW spots duplicates, so a pull uploaded by several people counts once. <a href="guide.html#logs">How log collection works</a></p>
+              <p>Register a raider's dps.report userToken, paste a link, or drop a <code>.zevtc</code> file in the event channel. Mix and match as you like: PoW spots duplicates, so a pull uploaded by several people counts once. <a href="guide.html#logs">How log collection works</a></p>
             </div>
             <div class="pipeline" aria-hidden="true">
               <div class="pipe-src pipe-src-1"><svg class="icon"><use href="#i-key"/></svg>Uploader token</div>
@@ -519,7 +519,7 @@
         </div>
         <ul class="teaser-links">
           <li><a href="guide.html#running-an-event">Running an event</a></li>
-          <li><a href="guide.html#logs">How logs reach the bot</a></li>
+          <li><a href="guide.html#logs">Log collection</a></li>
           <li><a href="guide.html#commands">Command reference</a></li>
         </ul>
       </div>
@@ -534,7 +534,7 @@
         </div>
         <div class="faq-list">
           <details>
-            <summary>Is PoW Bot free?</summary>
+            <summary>Is PoW free?</summary>
             <p>Yes, for everyone. There are no paid tiers or premium features.</p>
           </details>
           <details>
@@ -559,7 +559,7 @@
           </details>
           <details>
             <summary>Which encounters does PoW support?</summary>
-            <p>Summaries are grouped by raid wing (1 to 8), strike missions and fractal challenge modes. Logs from other encounters are still counted and listed under "Other".</p>
+            <p>Summaries group kills under raid wings 1 to 8, strike missions and fractal challenge modes. Logs from other encounters are still counted and listed under "Other".</p>
           </details>
           <details>
             <summary>What if several people upload the same fight?</summary>
@@ -575,19 +575,19 @@
           </details>
           <details>
             <summary>A log is missing from the summary. What now?</summary>
-            <p>dps.report sometimes needs a few minutes to process a log, longer when it's busy. PoW keeps retrying, and if a log arrives after the summary was posted, it updates the summary and lets the event's creator know by DM. If a log still doesn't show up, check <code>/upload_status</code> or add the link yourself with <code>/import_log_event</code>.</p>
+            <p>PoW collects logs until the event's end time, then posts the summary. A log that only reaches dps.report after that, for example because dps.report was busy, isn't picked up automatically. Logs PoW already has but that are still processing are retried, and if one finishes after the summary was posted, PoW updates the summary and lets the event's creator know by DM. To add a missing fight, use <code>/import_log_event</code>, or check <code>/upload_status</code> first.</p>
           </details>
           <details>
             <summary>Is my server's data shared with other servers?</summary>
             <p>No. Each server has its own events, uploaders, records, aliases and mechanics settings. See the <a href="privacy.html">Privacy Policy</a> for what information is processed.</p>
           </details>
           <details>
-            <summary>Can I analyze logs from before we used PoW Bot?</summary>
+            <summary>Can I analyze logs from before we used PoW?</summary>
             <p>Yes. <code>/retro_review</code> analyzes dps.report links of any age without creating records. To attach old logs to an event, use <code>/import_log_event</code>.</p>
           </details>
           <details>
-            <summary>How do I remove PoW Bot or my data?</summary>
-            <p>Server administrators can remove PoW Bot from their server at any time. For data requests, see the <a href="privacy.html">Privacy Policy</a> or contact <a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a>.</p>
+            <summary>How do I remove PoW or my data?</summary>
+            <p>Server administrators can remove PoW from their server at any time. For data requests, see the <a href="privacy.html">Privacy Policy</a> or contact <a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a>.</p>
           </details>
         </div>
       </div>
