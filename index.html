@@ -158,14 +158,14 @@
         <div class="hero-copy">
           <p class="hero-kicker"><svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg>A Discord bot for Guild Wars 2 raid groups</p>
           <h1 id="hero-title">Track your <span class="nowrap">raid nights.</span></h1>
-          <p class="hero-lead">PoW runs your event sign-ups, collects your dps.report logs during the raid, and posts a summary with analytics and records when the event ends.</p>
+          <p class="hero-lead">PoW runs your event sign-ups, picks up your squad's dps.report logs during the raid, and posts a summary with analytics and records after the event ends.</p>
           <div class="hero-actions">
             <a class="btn btn-discord btn-large" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
               <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
             </a>
             <a class="btn btn-gold-ghost btn-large" href="#get-started">Get started</a>
           </div>
-          <p class="hero-foot">Free to use. Works with dps.report and auto-uploaders such as PlenBot.</p>
+          <p class="hero-foot">Free for everyone. Works with the dps.report logs your group already uploads.</p>
         </div>
 
         <!-- Illustrative mockup. To use a real screenshot, replace this figure's contents with an <img>. -->
@@ -214,7 +214,7 @@
 
         <div class="showcase-body" data-tabs>
           <ul class="showcase-tabs">
-            <li><a href="#show-signups" data-tab><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><b>Sign-ups</b><small>An event post with sign-up buttons and a DM reminder.</small></span></a></li>
+            <li><a href="#show-signups" data-tab><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><b>Sign-ups</b><small>The event post your raiders sign up on.</small></span></a></li>
             <li><a href="#show-summary" data-tab><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span><b>Event summary</b><small>Kills, attempts and timings for each wing.</small></span></a></li>
             <li><a href="#show-analytics" data-tab><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>Analytics</b><small>Downs, deaths, resurrects and failed mechanics.</small></span></a></li>
             <li><a href="#show-records" data-tab><svg class="icon" aria-hidden="true"><use href="#i-laurel"/></svg><span><b>Awards &amp; records</b><small>Session awards and your best results.</small></span></a></li>
@@ -253,7 +253,7 @@
                   <p><b>Direct message from PoW</b><br>Reminder: <b>Raid Night — Full Clear</b> starts at 20:30 (in 15 minutes)</p>
                 </div>
               </div>
-              <figcaption><b>Sign-ups.</b> Raiders sign up, sign out or mark themselves unable from the event post, and get a DM 15 minutes before start. <span class="mock-note">Illustration with demo data</span></figcaption>
+              <figcaption><b>Sign-ups.</b> Raiders sign up, sign out or mark themselves unable right on the event post, so leaders can see who's coming at a glance. <span class="mock-note">Illustration with demo data</span></figcaption>
             </figure>
 
             <figure class="show-panel" id="show-summary">
@@ -279,7 +279,7 @@
                   </div>
                 </div>
               </div>
-              <figcaption><b>Event summary.</b> Posted when the event ends: kills versus tries, how the time was spent, and a link to each kill log. <span class="mock-note">Illustration with demo data</span></figcaption>
+              <figcaption><b>Event summary.</b> Posted after the event ends: kills versus tries, how the time was spent, and a link to each kill log. <span class="mock-note">Illustration with demo data</span></figcaption>
             </figure>
 
             <figure class="show-panel" id="show-analytics">
@@ -339,7 +339,7 @@
                   </div>
                 </div>
               </div>
-              <figcaption><b>Awards &amp; records.</b> Each summary includes awards, and you can rename them. The Best Results board keeps your fastest clear and shortest downtime, along with a history of beaten records. <span class="mock-note">Illustration with demo data</span></figcaption>
+              <figcaption><b>Awards &amp; records.</b> Every summary hands out the night's awards, from Medic to Dead Weight, and you can rename them. The Best Results board keeps your fastest clear and shortest downtime, along with a history of beaten records. <span class="mock-note">Illustration with demo data</span></figcaption>
             </figure>
 
             <figure class="show-panel" id="show-year">
@@ -379,14 +379,14 @@
       <div class="wrap">
         <div class="section-head section-head-split">
           <h2 id="features-title">Features</h2>
-          <p>PoW handles the admin around raid nights, from sign-ups and log collection to keeping records.</p>
+          <p>The parts of running a raid group that PoW takes off your hands.</p>
         </div>
 
         <div class="bento">
           <article class="tile tile-pipeline">
             <div class="tile-text">
               <h3>Automatic log collection</h3>
-              <p>Register a raider's dps.report uploader token, paste a link, or drop a <code>.zevtc</code> file in the event channel. You can combine all three. If several people upload the same pull, it's only counted once.</p>
+              <p>Register a raider's dps.report uploader token, paste a link, or drop a <code>.zevtc</code> file in the event channel. Mix and match as you like: PoW spots duplicates, so a pull uploaded by several people counts once. <a href="guide.html#logs">How log collection works</a></p>
             </div>
             <div class="pipeline" aria-hidden="true">
               <div class="pipe-src pipe-src-1"><svg class="icon"><use href="#i-key"/></svg>Uploader token</div>
@@ -402,7 +402,7 @@
           <article class="tile tile-remind">
             <svg class="tile-icon" aria-hidden="true"><use href="#i-bell"/></svg>
             <h3>Raid reminders</h3>
-            <p>Everyone who signed up gets a direct message 15 minutes before start.</p>
+            <p>Signed-up raiders get a DM 15 minutes before start and another when the event begins, if their Discord settings allow DMs.</p>
             <div class="toast" aria-hidden="true"><b>PoW</b> Raid Night starts in 15 minutes</div>
           </article>
 
@@ -486,7 +486,7 @@
           <li class="route-step">
             <div class="route-text">
               <h3>Set up log collection</h3>
-              <p>Register the dps.report userToken from an auto-uploader such as PlenBot or arcdps-uploader. Or skip it and post links or <code>.zevtc</code> files in the event channel.</p>
+              <p>If someone in your squad already uploads logs to dps.report automatically, register their userToken. One uploader is enough. New to this? The <a href="guide.html#logs">guide</a> walks you through it.</p>
             </div>
             <div class="route-visual" aria-hidden="true">
               <div class="cmd-line"><span class="cmd">/uploader_add</span><span class="opt">token:</span><span class="val">your userToken</span><span class="opt">label:</span><span class="val">Brannoc</span></div>
@@ -495,7 +495,7 @@
           <li class="route-step">
             <div class="route-text">
               <h3>Create your first event</h3>
-              <p>Run <code>/event_panel</code>, press <b>Create Event</b>, fill in name, start and duration, then pick a channel. Sign-ups, log collection and the summary run on their own.</p>
+              <p>Run <code>/event_panel</code>, press <b>Create Event</b>, fill in name, start and duration, then pick a channel. From there, PoW takes care of sign-ups, collects logs during the event and posts the summary afterwards.</p>
             </div>
             <div class="route-visual" aria-hidden="true">
               <div class="mini-form">
@@ -535,7 +535,7 @@
         <div class="faq-list">
           <details>
             <summary>Is PoW Bot free?</summary>
-            <p>Yes. PoW Bot is free for every server that uses it. Contributions towards hosting costs are optional and don't unlock features.</p>
+            <p>Yes, for everyone. There are no paid tiers or premium features.</p>
           </details>
           <details>
             <summary>Who can use the commands?</summary>
@@ -550,8 +550,12 @@
             <p>Discord can take a few minutes, and occasionally up to an hour, to show a new bot's commands the first time.</p>
           </details>
           <details>
-            <summary>Do raiders need to install anything?</summary>
-            <p>No. A registered uploader token is the most automatic option, but you can also paste dps.report links or drop <code>.zevtc</code> files in the event channel during the event.</p>
+            <summary>Does every raider need ArcDPS and an uploader?</summary>
+            <p>No. Signing up only takes Discord. For automatic log collection, PoW needs just one person in the squad who uploads logs to dps.report with a registered userToken. A second uploader is a handy backup for nights the first one is missing. Without any uploader, you can still paste dps.report links or drop log files in the event channel.</p>
+          </details>
+          <details>
+            <summary>Which encounters does PoW support?</summary>
+            <p>Summaries are grouped by raid wing (1 to 8), strike missions and fractal challenge modes. Logs from other encounters are still counted and listed under "Other".</p>
           </details>
           <details>
             <summary>What if several people upload the same fight?</summary>
@@ -563,7 +567,11 @@
           </details>
           <details>
             <summary>I didn't get a reminder DM.</summary>
-            <p>Reminders are sent as direct messages 15 minutes before start. If your Discord privacy settings block DMs from server members, the reminder can't be delivered.</p>
+            <p>Reminders are sent as direct messages. If your Discord privacy settings block DMs from server members, PoW can't deliver them.</p>
+          </details>
+          <details>
+            <summary>A log is missing from the summary. What now?</summary>
+            <p>dps.report sometimes needs a few minutes to process a log, longer when it's busy. PoW keeps retrying, and if a log arrives after the summary was posted, it updates the summary and lets the event's creator know by DM. If a log still doesn't show up, check <code>/upload_status</code> or add the link yourself with <code>/import_log_event</code>.</p>
           </details>
           <details>
             <summary>Is my server's data shared with other servers?</summary>
@@ -587,8 +595,8 @@
         <svg class="support-icon" aria-hidden="true"><use href="#i-cup"/></svg>
         <div class="support-text">
           <h2 id="support-title">Support PoW</h2>
-          <p>Thank you for using PoW. I originally made it for my own raid group and later opened it up so other communities could use it too. It's free for everyone, but it runs on a paid server, so if PoW makes your raid nights easier, a contribution on Ko-fi helps cover the hosting.</p>
-          <p class="fine">Contributions are voluntary and don't buy features, gameplay advantages or guaranteed availability. <a href="support.html">More about supporting PoW</a></p>
+          <p>PoW is a free passion project. If it makes your raid nights easier, you can chip in for server costs on Ko-fi. Thank you!</p>
+          <p class="fine"><a href="support.html">More about supporting PoW</a></p>
         </div>
         <a class="btn btn-gold" href="https://ko-fi.com/gw2powbot"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>Support on Ko-fi</a>
       </div>
