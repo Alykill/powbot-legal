@@ -78,7 +78,8 @@
         <p>On this page</p>
         <ul>
           <li><a href="#setup">Setting up</a></li>
-          <li><a href="#logs">Log collection</a></li>
+          <li><a href="#logs">Log collection</a>
+            <ul><li><a href="#uploaders">Uploader tools</a></li></ul></li>
           <li><a href="#running-an-event">Running an event</a></li>
           <li><a href="#after-the-event">After the event</a></li>
           <li><a href="#retro">Reviewing old logs</a></li>
@@ -126,16 +127,26 @@
           <h3>What you need</h3>
           <ul>
             <li><strong>ArcDPS</strong>, the combat-log add-on many raiders already use, installed by at least one person in the squad. It records boss encounters and saves the logs to <code class="path">Documents\Guild Wars 2\addons\arcdps\arcdps.cbtlogs</code> by default.</li>
-            <li><strong>An uploader tool</strong> on that person's PC that sends each new log to dps.report automatically, using a dps.report <em>userToken</em>.</li>
+            <li><strong>An uploader tool</strong> that sends each new log to dps.report automatically, using a dps.report <em>userToken</em>. See <a href="#uploaders">Uploader tools</a> below.</li>
             <li><strong>That userToken registered in PoW</strong> with <code>/uploader_add</code>.</li>
             <li><strong>A PoW event.</strong> Logs are collected for fights that start between 5 minutes before the event and 15 minutes after its end time.</li>
           </ul>
 
+          <h3 id="uploaders">Uploader tools</h3>
+          <p>Any tool that uploads to dps.report with a userToken works. Two common options:</p>
+          <ul>
+            <li><strong><a href="https://github.com/Plenyx/PlenBotLogUploader/releases">PlenBot Log Uploader</a></strong> (Windows app). It uploads new logs to dps.report as soon as ArcDPS saves them, and can also upload to GW2 Wingman. Its developer stopped working on it in October 2026, but the last release still works. Your token is under <em>Main settings &rarr; dps.report settings &rarr; DPS.report user tokens</em>, where you can also add one with <em>Add a new user token</em>.</li>
+            <li><strong><a href="https://github.com/belst/nexus-wingman-uploader/releases">Wingman Uploader</a></strong>, an add-on for the <a href="https://raidcore.gg/Nexus">Nexus</a> add-on loader that uploads from inside the game, with no separate program. It can upload to both dps.report and GW2 Wingman. Install it from the Nexus Addon Library, make sure dps.report uploading is enabled, and set your token as <code>dpsreport_token</code> in <code class="path">&lt;GW2 folder&gt;/addons/wingman-uploader/settings.json</code>.</li>
+          </ul>
+          <div class="callout">
+            <p><strong>Using the standalone GW2 Wingman uploader?</strong> The <code>wingmanUploader.exe</code> program from the Wingman website uploads to Wingman only, not to dps.report, so PoW can't see those logs. If you want both, use PlenBot or the Nexus add-on with dps.report enabled.</p>
+          </div>
+
           <h3>Getting a dps.report userToken</h3>
           <p>dps.report doesn't use accounts. Instead, each upload is linked to a <em>userToken</em>, and anyone who has the token can look up the logs uploaded with it, so treat it like a password.</p>
           <ol>
-            <li>If your uploader tool already shows a dps.report userToken in its settings, use that one.</li>
-            <li>Otherwise, open <a href="https://dps.report/getUserToken">dps.report/getUserToken</a> in your browser. It returns your current token, or a new one if you don't have one yet. Put that same token into your uploader, so its uploads are linked to it.</li>
+            <li>If your uploader already has a dps.report userToken set (see <a href="#uploaders">Uploader tools</a>), use that one.</li>
+            <li>Otherwise, open <a href="https://dps.report/getUserToken">dps.report/getUserToken</a> in your browser. It returns your current token, or a new one if you don't have one yet. Put that same token into your uploader, so PoW and your uploader use the same one.</li>
             <li>Share the token privately with someone who has the leader role, or register it yourself if you have the role:
               <pre class="inline-example"><code>/uploader_add token:&lt;your userToken&gt; label:YourName</code></pre>
               PoW's reply is only visible to you, and it shows the token partly hidden.</li>
