@@ -42,6 +42,7 @@
           <li><a href="./#get-started">Get started</a></li>
           <li><a href="guide.html" aria-current="page">Guide</a></li>
           <li><a href="./#faq">FAQ</a></li>
+          <li><a href="support.html">Support</a></li>
         </ul>
       </nav>
       <a class="btn btn-discord btn-compact" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
@@ -56,7 +57,7 @@
             <li><a href="./#get-started">Get started</a></li>
             <li><a href="guide.html" aria-current="page">Guide</a></li>
             <li><a href="./#faq">FAQ</a></li>
-            <li><a href="./#support">Support</a></li>
+            <li><a href="support.html">Support</a></li>
           </ul>
         </nav>
       </details>
@@ -68,7 +69,7 @@
       <div class="wrap">
         <p class="crumbs"><a href="./">PoW Bot</a> / Guide</p>
         <h1>Guide &amp; command reference</h1>
-        <p>How to set up PoW, run events and get your logs in, plus every command grouped by purpose.</p>
+        <p>Setting PoW up, getting your logs in, running events, and every command grouped by purpose.</p>
       </div>
     </div>
 
@@ -77,10 +78,12 @@
         <p>On this page</p>
         <ul>
           <li><a href="#setup">Setting up</a></li>
+          <li><a href="#logs">Log collection</a>
+            <ul><li><a href="#uploaders">Uploader tools</a></li></ul></li>
           <li><a href="#running-an-event">Running an event</a></li>
-          <li><a href="#logs">How logs reach the bot</a></li>
           <li><a href="#after-the-event">After the event</a></li>
           <li><a href="#retro">Reviewing old logs</a></li>
+          <li><a href="#essentials">Everyday commands</a></li>
           <li><a href="#examples">Command examples</a></li>
           <li><a href="#commands">Command reference</a></li>
         </ul>
@@ -98,7 +101,7 @@
               </ul>
               <code>/setup</code> also shows what's still missing, such as the leader role or an uploader.</li>
             <li><strong>Give your leaders the role.</strong> Most commands require it, and Discord's Administrator permission does not bypass this check.</li>
-            <li><strong>Choose how logs reach the bot.</strong> See <a href="#logs">How logs reach the bot</a>.</li>
+            <li><strong>Set up log collection.</strong> See <a href="#logs">Log collection</a> below.</li>
             <li><strong>Create your first event</strong> with <code>/event_panel</code>.</li>
           </ol>
           <div class="callout">
@@ -109,13 +112,75 @@
           </div>
         </section>
 
+        <section id="logs" aria-labelledby="logs-title">
+          <h2 id="logs-title">Log collection</h2>
+          <p>PoW doesn't read anything from the game itself. It works with the combat logs your squad already records and uploads to dps.report. If that's new to you, here's how the pieces fit together.</p>
+
+          <ol class="flow" aria-label="How a log gets from the game to Discord">
+            <li><b>Guild Wars 2</b><span>You fight a boss.</span></li>
+            <li><b>ArcDPS</b><span>Saves a combat log of the encounter.</span></li>
+            <li><b>Uploader</b><span>Sends the log to dps.report.</span></li>
+            <li><b>PoW</b><span>Picks it up during your event.</span></li>
+            <li><b>Discord</b><span>Summary and analytics after the event.</span></li>
+          </ol>
+
+          <h3>What you need</h3>
+          <ul>
+            <li><strong>ArcDPS</strong>, the combat-log add-on many raiders already use, installed by at least one person in the squad. It records boss encounters and saves the logs to <code class="path">Documents\Guild Wars 2\addons\arcdps\arcdps.cbtlogs</code> by default.</li>
+            <li><strong>An uploader tool</strong> that sends each new log to dps.report automatically, using a dps.report <em>userToken</em>. See <a href="#uploaders">Uploader tools</a> below.</li>
+            <li><strong>That userToken registered in PoW</strong> with <code>/uploader_add</code>.</li>
+            <li><strong>A PoW event.</strong> Logs are collected while the event is running. At the end time, PoW does one last check and posts the summary, so set a duration that covers your whole raid, or press <strong>End Now</strong> when you're done.</li>
+          </ul>
+
+          <h3 id="uploaders">Uploader tools</h3>
+          <p>Any tool that uploads to dps.report with a userToken works. Two common options:</p>
+          <ul>
+            <li><strong><a href="https://github.com/Plenyx/PlenBotLogUploader/releases">PlenBot Log Uploader</a></strong> (Windows app). It uploads new logs to dps.report as soon as ArcDPS saves them, and can also upload to GW2 Wingman. Its developer stopped working on it in October 2026, but the last release still works. Your token is under <em>Main settings &rarr; dps.report settings &rarr; DPS.report user tokens</em>, where you can also add one with <em>Add a new user token</em>.</li>
+            <li><strong><a href="https://github.com/belst/nexus-wingman-uploader/releases">Wingman Uploader</a></strong>, an add-on for the <a href="https://raidcore.gg/Nexus">Nexus</a> add-on loader. It uploads from inside the game, with no separate program, and can upload to both dps.report and GW2 Wingman. Install it from the Nexus Addon Library, make sure dps.report uploading is enabled, and set your token as <code>dpsreport_token</code> in <code class="path">&lt;GW2 folder&gt;/addons/wingman-uploader/settings.json</code>.</li>
+          </ul>
+          <div class="callout">
+            <p><strong>Using the standalone GW2 Wingman uploader?</strong> The <code>wingmanUploader.exe</code> program from the Wingman website uploads to Wingman only, not to dps.report, so PoW can't see those logs. If you want both, use PlenBot or the Nexus add-on with dps.report enabled.</p>
+          </div>
+
+          <h3>Getting a dps.report userToken</h3>
+          <p>dps.report doesn't use accounts. Instead, each upload is linked to a <em>userToken</em>, and anyone who has the token can look up the logs uploaded with it, so treat it like a password.</p>
+          <ol>
+            <li>If your uploader already has a dps.report userToken set (see <a href="#uploaders">Uploader tools</a>), use that one.</li>
+            <li>Otherwise, open <a href="https://dps.report/getUserToken">dps.report/getUserToken</a> in your browser. It returns your current token, or a new one if you don't have one yet. Put that same token into your uploader, so PoW and your uploader use the same one.</li>
+            <li>Share the token privately with someone who has the leader role, or register it yourself if you have the role:
+              <pre class="inline-example"><code>/uploader_add token:&lt;your userToken&gt; label:YourName</code></pre>
+              PoW's reply is only visible to you, and it shows the token partly hidden.</li>
+          </ol>
+
+          <h3>Does every raider need an uploader?</h3>
+          <p>No. ArcDPS records the same fight for everyone who runs it, but PoW only needs one copy of each pull, so one registered uploader is enough. A second one is a good backup for nights the first person can't make it. When both upload the same pull, PoW keeps one copy: the uploader with the lower <code>priority</code> number wins. Manage the list with <code>/uploader_list</code> and <code>/uploader_remove</code>.</p>
+
+          <h3>No uploader? Add logs by hand</h3>
+          <ul>
+            <li><strong>Paste a dps.report link</strong> in the event channel during the event.</li>
+            <li><strong>Drop a <code>.zevtc</code> or <code>.evtc</code> file</strong> into the event channel, and PoW uploads it to dps.report for you.</li>
+          </ul>
+          <p>You can mix all of these: PoW recognizes the same fight coming in from different places and counts it once.</p>
+
+          <h3>Checking that it works</h3>
+          <ol>
+            <li>Run <code>/uploader_list</code>. Your uploader should be listed. <code>/setup</code> also shows how many uploaders are registered.</li>
+            <li>During your next event, a minute or two after the first kill, run <code>/upload_status</code> with the event's name. Logs PoW has picked up are listed there.</li>
+            <li>When you paste a link or drop a file, PoW reacts to it: a checkmark means it was accepted, &#9851;&#65039; means that fight was already recorded, and &#9888;&#65039; means something went wrong.</li>
+          </ol>
+
+          <h3>When logs are late</h3>
+          <p>dps.report can take a few minutes to process a log, and longer when it's busy. During an event, PoW checks each registered token about once a minute, with one last check at the end time. A log that only appears on dps.report after that isn't picked up automatically. Logs PoW already has but that are still processing are retried in the background, and if one finishes after the summary was posted, PoW updates the summary and sends the event's creator a DM.</p>
+          <p>Still missing a fight? Add the link yourself with <code>/import_log_event</code>. <code>/upload_status</code> shows what PoW has, and <code>/retry_failed_uploads</code> retries uploads that failed.</p>
+        </section>
+
         <section id="running-an-event" aria-labelledby="event-title">
           <h2 id="event-title">Running an event</h2>
           <ol>
             <li>Run <code>/event_panel</code> and press <strong>Create Event</strong>.</li>
             <li>Fill in the event name, start time (<code>YYYY-MM-DD HH:MM</code>), duration (for example <code>2h30m</code> or <code>45m</code>) and, optionally, role names to mention.</li>
             <li>Pick a channel for the sign-up post and, optionally, a separate channel for the summary and analytics. Threads work too.</li>
-            <li>Raiders use <strong>Sign Up</strong>, <strong>Sign Out</strong> or <strong>Unable</strong> on the event post. Signed-up members get a DM reminder 15 minutes before start.</li>
+            <li>Raiders use <strong>Sign Up</strong>, <strong>Sign Out</strong> or <strong>Unable</strong> on the event post. Signed-up members get a DM 15 minutes before start and another when the event begins, if their Discord settings allow DMs.</li>
             <li>The post also has <strong>Edit</strong>, <strong>Cancel</strong> and <strong>End Now</strong> buttons for managing the event.</li>
           </ol>
           <div class="callout">
@@ -123,24 +188,12 @@
           </div>
         </section>
 
-        <section id="logs" aria-labelledby="logs-title">
-          <h2 id="logs-title">How logs reach the bot</h2>
-          <p>Use whichever fits your group. All three can be mixed without counting a fight twice.</p>
-          <h3>Registered uploader tokens</h3>
-          <p>A log-uploading tool such as PlenBot Log Uploader or arcdps-uploader sends your <code>.zevtc</code> files to dps.report using a <em>userToken</em>. Register that token once with <code>/uploader_add</code>. During an event, PoW checks dps.report for new logs from each registered token about once a minute.</p>
-          <p>Register several raiders' tokens if you like. <code>priority</code> (lower wins) decides whose copy is kept when two people upload the same pull. Manage the list with <code>/uploader_list</code> and <code>/uploader_remove</code>.</p>
-          <h3>Paste a dps.report link</h3>
-          <p>Post a dps.report link in the event channel during the event. A checkmark reaction means it was accepted; a recycling reaction means that fight was already recorded.</p>
-          <h3>Drop a log file</h3>
-          <p>Drag a <code>.zevtc</code> or <code>.evtc</code> file into the event channel and PoW uploads it to dps.report for you.</p>
-        </section>
-
         <section id="after-the-event" aria-labelledby="after-title">
           <h2 id="after-title">After the event</h2>
           <ul>
-            <li>An <strong>Event Summary</strong> and <strong>Analytics</strong> are posted automatically: kills versus tries, timings, session awards, downs, deaths, resurrects and failed mechanics.</li>
+            <li>An <strong>Event Summary</strong> and <strong>Analytics</strong> are posted after the event ends: kills versus tries, timings, session awards, downs, deaths, resurrects and failed mechanics.</li>
             <li><code>/manage_events</code> lists past events, re-posts summaries and shows best results and attendance.</li>
-            <li><code>/award_names</code> renames the award categories; past events are re-rendered to match.</li>
+            <li><code>/award_names</code> renames the award categories, and past events are updated to match. Not a fan of the Situational Unawareness Award? Give it a name your group prefers.</li>
             <li><code>/publish_stats</code> posts year-end (or custom date range) stats for your roster.</li>
           </ul>
         </section>
@@ -148,7 +201,20 @@
         <section id="retro" aria-labelledby="retro-title">
           <h2 id="retro-title">Reviewing old logs</h2>
           <p>Run <code>/retro_review</code>, paste dps.report links of any age in the channel, then press <strong>Finish</strong> to get a Summary and Analytics. Retro reviews are separate from event tracking: they don't create records, don't affect year-end stats and aren't stored.</p>
-          <p>To attach old logs to an existing event instead, use <code>/import_log_event</code>.</p>
+          <p>To add old logs to an existing event instead, use <code>/import_log_event</code>.</p>
+        </section>
+
+        <section id="essentials" aria-labelledby="essentials-title">
+          <h2 id="essentials-title">Everyday commands</h2>
+          <p>Most raid nights only need a handful of commands:</p>
+          <dl class="cmd-list essentials">
+            <div><dt><code>/event_panel</code></dt><dd>Create an event and its sign-up post.</dd></div>
+            <div><dt><code>/manage_events</code></dt><dd>Look back at past events, re-post a summary, see best results and attendance.</dd></div>
+            <div><dt><code>/upload_status</code></dt><dd>Check which logs PoW has collected for an event.</dd></div>
+            <div><dt><code>/uploader_add</code></dt><dd>Connect someone's dps.report uploads so their logs are collected.</dd></div>
+            <div><dt><code>/retro_review</code></dt><dd>Get a summary for old logs without touching your records.</dd></div>
+            <div><dt><code>/admin_panel</code></dt><dd>Everything else, behind buttons instead of command names.</dd></div>
+          </dl>
         </section>
 
         <section id="examples" aria-labelledby="examples-title">
@@ -158,7 +224,7 @@
             <pre><code>/setup raid_leader_role:@Raid Leader timezone:Europe/Berlin</code></pre>
           </div>
           <div class="example">
-            <span class="example-label">Register a raider's uploader token</span>
+            <span class="example-label">Register a raider's dps.report userToken</span>
             <pre><code>/uploader_add token:&lt;dps.report userToken&gt; label:Brannoc priority:1</code></pre>
           </div>
           <div class="example">
@@ -206,18 +272,18 @@
             <dl class="cmd-list">
               <div><dt><code>/event_panel</code></dt><dd>Create a new event.</dd></div>
               <div><dt><code>/manage_events</code></dt><dd>List events, show or re-post a summary, publish stats, view attendance or best results.</dd></div>
-              <div><dt><code>/admin_panel</code></dt><dd>One interactive panel for setup, events, uploads, stats, aliases, mechanics, awards and status.</dd></div>
+              <div><dt><code>/admin_panel</code></dt><dd>Manage setup, events, uploads, stats, aliases, mechanics and awards from one panel of buttons.</dd></div>
               <div><dt><code>/retro_review</code></dt><dd>Analyze old dps.report links outside of any event.</dd></div>
-              <div><dt><code>/reprocess_pending</code></dt><dd>Process the pending-uploads queue now.</dd></div>
+              <div><dt><code>/reprocess_pending</code></dt><dd>Retry logs that are still waiting to be processed, right away.</dd></div>
             </dl>
           </details>
 
           <details class="cmd-group">
-            <summary>Log ingestion <span class="who">Leader role</span></summary>
+            <summary>Log collection <span class="who">Leader role</span></summary>
             <dl class="cmd-list">
-              <div><dt><code>/uploader_add</code></dt><dd>Register a dps.report userToken to check during events.</dd></div>
-              <div><dt><code>/uploader_list</code></dt><dd>List registered uploaders (tokens masked) and their priority.</dd></div>
-              <div><dt><code>/uploader_remove</code></dt><dd>Remove a registered uploader by label.</dd></div>
+              <div><dt><code>/uploader_add</code></dt><dd>Connect someone's dps.report uploads so PoW collects their logs during events.</dd></div>
+              <div><dt><code>/uploader_list</code></dt><dd>See which uploaders are connected and their priority (tokens partly hidden).</dd></div>
+              <div><dt><code>/uploader_remove</code></dt><dd>Disconnect an uploader.</dd></div>
             </dl>
           </details>
 
@@ -226,9 +292,9 @@
             <dl class="cmd-list">
               <div><dt><code>/attendance</code></dt><dd>Participants and how many events each attended over a date range.</dd></div>
               <div><dt><code>/publish_stats</code></dt><dd>Publish year-end or custom date-range raid stats.</dd></div>
-              <div><dt><code>/best_config</code></dt><dd>Show or change the best-record rules.</dd></div>
-              <div><dt><code>/best_history</code></dt><dd>Show archived (displaced) best records.</dd></div>
-              <div><dt><code>/backfill_durations</code></dt><dd>Fetch fight durations for older logs, enabling time-based stats.</dd></div>
+              <div><dt><code>/best_config</code></dt><dd>Change how best-result records are decided, such as the minimum number of kills.</dd></div>
+              <div><dt><code>/best_history</code></dt><dd>See best results that have since been beaten.</dd></div>
+              <div><dt><code>/backfill_durations</code></dt><dd>Fill in missing fight times for older logs, so they count towards time-based stats like fastest kills.</dd></div>
             </dl>
           </details>
 
@@ -249,7 +315,7 @@
               <div><dt><code>/alias_rename_canonical</code></dt><dd>Rename a main account, for example after a GW2 account rename.</dd></div>
               <div><dt><code>/alias_preview</code></dt><dd>Preview how two accounts' stats would merge, without changing anything.</dd></div>
               <div><dt><code>/alias_merge</code></dt><dd>Merge one player identity into another, with a preview step.</dd></div>
-              <div><dt><code>/alias_rebuild_stats</code></dt><dd>Re-render a posted event after alias changes.</dd></div>
+              <div><dt><code>/alias_rebuild_stats</code></dt><dd>Update an event's posted summary after changing aliases.</dd></div>
             </dl>
           </details>
 
@@ -257,26 +323,26 @@
             <summary>Mechanics &amp; scoring <span class="who">Leader role</span></summary>
             <dl class="cmd-list">
               <div><dt><code>/mechanics_list</code></dt><dd>List tracked mechanics and whether they count.</dd></div>
-              <div><dt><code>/mechanics_toggle</code></dt><dd>Include or exclude a mechanic from statistics (applies retroactively).</dd></div>
+              <div><dt><code>/mechanics_toggle</code></dt><dd>Choose whether a mechanic counts towards stats. Past events are updated too.</dd></div>
               <div><dt><code>/mechanics_feature</code></dt><dd>Mark or unmark a mechanic as featured.</dd></div>
               <div><dt><code>/mechanics_discovered</code></dt><dd>Show mechanics seen in logs that aren't tracked yet.</dd></div>
               <div><dt><code>/mechanics_add_discovered</code></dt><dd>Start tracking a discovered mechanic.</dd></div>
               <div><dt><code>/mechanics_edit</code></dt><dd>Edit how a tracked mechanic is counted.</dd></div>
-              <div><dt><code>/mechanics_reset</code></dt><dd>Remove mechanic overrides and restore the defaults.</dd></div>
-              <div><dt><code>/reenrich</code></dt><dd>Re-extract metrics from stored logs after a mechanics change.</dd></div>
-              <div><dt><code>/score_weights</code></dt><dd>Show this server's fail-score point weights.</dd></div>
-              <div><dt><code>/score_weight</code></dt><dd>Set points per occurrence for deaths, downs or a mechanic.</dd></div>
+              <div><dt><code>/mechanics_reset</code></dt><dd>Undo your mechanics changes and go back to the defaults.</dd></div>
+              <div><dt><code>/reenrich</code></dt><dd>Recalculate stats from logs you've already collected, for example after changing mechanics.</dd></div>
+              <div><dt><code>/score_weights</code></dt><dd>See how many fail-score points deaths, downs and each mechanic are worth.</dd></div>
+              <div><dt><code>/score_weight</code></dt><dd>Change how many fail-score points a death, down or mechanic is worth.</dd></div>
             </dl>
           </details>
 
           <details class="cmd-group">
             <summary>Recovery &amp; repair <span class="who">Leader role</span></summary>
             <dl class="cmd-list">
-              <div><dt><code>/import_log_event</code></dt><dd>Attach dps.report links to an event and post its Summary and Analytics.</dd></div>
-              <div><dt><code>/upload_status</code></dt><dd>Show upload and processing status for each log in an event.</dd></div>
-              <div><dt><code>/retry_failed_uploads</code></dt><dd>Retry an event's failed uploads now.</dd></div>
-              <div><dt><code>/rebuild_metrics</code></dt><dd>Recalculate an event's metrics and optionally re-post its embeds.</dd></div>
-              <div><dt><code>/refresh_event_embeds</code></dt><dd>Update an event's posted summary and analytics in place.</dd></div>
+              <div><dt><code>/import_log_event</code></dt><dd>Add dps.report links to an event, for example fights PoW missed, and post its summary.</dd></div>
+              <div><dt><code>/upload_status</code></dt><dd>Check which of an event's logs have been collected and which are still processing.</dd></div>
+              <div><dt><code>/retry_failed_uploads</code></dt><dd>Try failed uploads for an event again.</dd></div>
+              <div><dt><code>/rebuild_metrics</code></dt><dd>Recalculate an event's stats and, if you like, post its summary again.</dd></div>
+              <div><dt><code>/refresh_event_embeds</code></dt><dd>Update an event's posted summary and analytics with the latest data.</dd></div>
             </dl>
           </details>
         </section>
@@ -295,7 +361,7 @@
           <li><a href="guide.html">Guide</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="https://ko-fi.com/gw2powbot">Ko-fi</a></li>
+          <li><a href="support.html">Support</a></li>
           <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
         </ul>
       </nav>

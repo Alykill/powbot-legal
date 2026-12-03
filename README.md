@@ -15,6 +15,7 @@ PoW is a free Discord bot for Guild Wars 2 communities, built to simplify raid o
 - [Official website](https://alykill.github.io/powbot-legal/)
 - [Getting started and command guide](https://alykill.github.io/powbot-legal/guide.html)
 - [Add PoW to Discord](https://discord.com/oauth2/authorize?client_id=1403313756993359942&permissions=274877992000&integration_type=0&scope=bot+applications.commands)
+- [Support PoW](https://alykill.github.io/powbot-legal/support.html)
 - [Support PoW on Ko-fi](https://ko-fi.com/gw2powbot)
 
 ## Legal
