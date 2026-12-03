@@ -938,6 +938,34 @@ html:not(.js) .site-header,
 .cmd-list dd { margin: 0; color: #c8ccd8; }
 
 /* ======================================================
+   Support page
+   ====================================================== */
+
+.support-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 4rem;
+  align-items: start;
+  padding-top: 3.5rem;
+  padding-bottom: var(--section);
+}
+.support-page .doc section + section { margin-top: 3rem; }
+.kofi-card {
+  position: sticky;
+  top: 7rem;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(200, 165, 96, .16), transparent 70%), linear-gradient(180deg, #141b2d, #0d1322);
+  border: 1px solid rgba(200, 165, 96, .3);
+}
+.kofi-card img { display: block; width: 7.5rem; height: auto; margin: 0 auto 1rem; filter: drop-shadow(0 0 26px rgba(232, 180, 90, .35)); }
+.kofi-card h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+.kofi-card p { color: var(--muted); }
+.kofi-card .btn { width: 100%; margin: .4rem 0 1.2rem; }
+.kofi-card .fine { margin: 0; font-size: .88rem; color: var(--dim); }
+.support-text .fine a { white-space: nowrap; }
+
+/* ======================================================
    Legal pages (terms.md, privacy.md via _layouts/default.html)
    ====================================================== */
 
@@ -1050,6 +1078,8 @@ html:not(.js) .site-header,
   .support-icon { margin-left: 0; }
 
   .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .support-page { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .kofi-card { position: static; }
   .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 1.5rem; }
   .legal-toc { display: none; }
   .legal-top { padding-top: 7rem; }
