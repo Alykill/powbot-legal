@@ -994,6 +994,77 @@ code.path { white-space: normal; overflow-wrap: anywhere; }
 .cmd-list.essentials > div:first-child { border-top: 0; }
 
 /* ======================================================
+   Patch notes
+   ====================================================== */
+
+.patch-list { padding-top: 3.5rem; padding-bottom: var(--section); }
+.patch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: 3.5rem;
+  padding-bottom: 4rem;
+}
+/* timeline rail and marker between the date column and the notes */
+.patch::before {
+  content: "";
+  position: absolute; left: calc(12rem + 1.75rem); top: .9rem; bottom: 0;
+  width: 1px; transform: translateX(-.5px);
+  background: linear-gradient(180deg, var(--gold), rgba(200, 165, 96, .25) 70%, transparent);
+}
+.patch::after {
+  content: "";
+  position: absolute; left: calc(12rem + 1.75rem); top: .55rem;
+  width: .75rem; height: .75rem;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 0 5px var(--night), 0 0 18px rgba(200, 165, 96, .45);
+}
+.patch:last-child { padding-bottom: 0; }
+.patch-head { display: contents; }
+.patch-meta {
+  grid-column: 1; grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky; top: 7rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .5rem;
+  margin: 0;
+}
+.patch-date {
+  display: inline-block;
+  padding: .4rem .8rem;
+  font-family: var(--cond); font-weight: 600; font-size: 1.1rem; letter-spacing: .02em;
+  color: #17120a;
+  background: linear-gradient(180deg, #e2c483, var(--gold));
+}
+.patch-latest {
+  padding: .1rem .55rem;
+  font-family: var(--cond); font-weight: 600; font-size: .9rem; letter-spacing: .03em;
+  color: var(--gold-hi);
+  border: 1px solid rgba(200, 165, 96, .45);
+}
+.patch h2 { grid-column: 2; grid-row: 1; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); margin-bottom: .4rem; }
+.patch-body { grid-column: 2; grid-row: 2; max-width: 46rem; }
+.patch-body h3 { margin: 1.9rem 0 .7rem; color: #f0e6cf; }
+.patch-body ul { margin: 0; padding-left: 1.2rem; }
+.patch-body li { margin: .5rem 0; line-height: 1.65; color: #c8ccd8; }
+.patch-body li::marker { content: "◆  "; font-size: .6em; color: var(--gold); }
+
+@media (max-width: 900px) {
+  .patch { grid-template-columns: minmax(0, 1fr); padding-left: 1.75rem; padding-bottom: 3rem; }
+  .patch::before, .patch::after { left: 0; }
+  .patch-meta { grid-column: 1; grid-row: 1; position: static; flex-direction: row; align-items: center; margin-bottom: .9rem; }
+  .patch h2 { grid-column: 1; grid-row: 2; }
+  .patch-body { grid-column: 1; grid-row: 3; }
+}
+
+/* the seven-item navigation needs more room than the 900px layout breakpoint */
+@media (max-width: 1080px) {
+  .nav-desktop { display: none; }
+  .header-bar > .btn { margin-left: auto; }
+  .nav-mobile { display: block; }
+}
+
+/* ======================================================
    Support page
    ====================================================== */
 
