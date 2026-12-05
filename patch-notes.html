@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch notes — PoW Bot</title>
+  <meta name="description" content="What's changed in PoW Bot, the Discord bot for Guild Wars 2 raid groups. Newest updates first.">
+  <link rel="canonical" href="https://alykill.github.io/powbot-legal/patch-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PoW Bot">
+  <meta property="og:title" content="PoW Bot patch notes">
+  <meta property="og:description" content="What's changed in PoW Bot, newest updates first.">
+  <meta property="og:url" content="https://alykill.github.io/powbot-legal/patch-notes.html">
+  <meta property="og:image" content="https://alykill.github.io/powbot-legal/img/pow-logo-512.png">
+  <meta property="og:image:alt" content="PoW Bot logo: a gold trophy with laurels">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-patch-notes no-hero">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="42" height="42">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main">
+        <ul>
+          <li><a href="./#showcase">Showcase</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#get-started">Get started</a></li>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="./#faq">FAQ</a></li>
+          <li><a href="patch-notes.html" aria-current="page">Patch notes</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-discord btn-compact" href="https://discord.com/oauth2/authorize?client_id=1403313756993359942&amp;permissions=274877992000&amp;integration_type=0&amp;scope=bot+applications.commands">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add to Discord
+      </a>
+      <details class="nav-mobile">
+        <summary aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav aria-label="Main (mobile)">
+          <ul>
+            <li><a href="./#showcase">Showcase</a></li>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#get-started">Get started</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+            <li><a href="patch-notes.html" aria-current="page">Patch notes</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="guide-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="./">PoW Bot</a> / Patch notes</p>
+        <h1>Patch notes</h1>
+        <p>What's changed in PoW over time, newest first.</p>
+      </div>
+    </div>
+
+    <div class="wrap patch-list">
+      <!-- New patch notes go at the top of this list, above older ones. Use the release date as the id. -->
+
+      <article class="patch" id="2026-12-05" aria-labelledby="patch-2026-12-05-title">
+        <header class="patch-head">
+          <p class="patch-meta"><time class="patch-date" datetime="2026-12-05">December 5, 2026</time> <span class="patch-latest">Latest</span></p>
+          <h2 id="patch-2026-12-05-title">Reliability Update</h2>
+        </header>
+        <div class="patch-body">
+          <h3>Event summaries</h3>
+          <ul>
+            <li>Summaries and analytics are now posted exactly once. A restart or a Discord hiccup no longer causes duplicate or missing posts.</li>
+            <li>If posting fails, the bot keeps retrying on its own. Admins can also force a retry with the new <code>/retry_publication</code> command.</li>
+            <li>Cancelled events stay cancelled: no summaries, reminders or leftover buttons.</li>
+            <li>Logs that finish uploading after an event ends update the summary automatically, and the event creator gets a DM.</li>
+          </ul>
+
+          <h3>Logs and uploads</h3>
+          <ul>
+            <li>The same fight uploaded by several people is counted only once.</li>
+            <li>Logs that arrive during a dps.report outage are retried instead of being lost.</li>
+            <li>Importing old logs (<code>/import_log_event</code>) now uses the real fight times, recognizes kills correctly, and never guesses a fight's length.</li>
+            <li>Using an event name that already exists reuses that event instead of creating a duplicate.</li>
+          </ul>
+
+          <h3>Best records</h3>
+          <ul>
+            <li>Only finished, complete events can set a record. Running, cancelled or incomplete events can't.</li>
+            <li>Records are corrected automatically when late logs change an event's result.</li>
+            <li>Yearly records count toward the year the raid actually took place.</li>
+          </ul>
+
+          <h3>For admins</h3>
+          <ul>
+            <li>New <code>/retry_publication</code> command for summaries that couldn't be posted.</li>
+            <li>Run <code>/backfill_durations</code> once in each server so fight times are complete for best records.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="./" aria-label="PoW Bot home">
+        <img src="img/pow-logo-96.png" alt="" width="36" height="36">
+        <span class="brand-name">PoW</span><span class="brand-sub">Bot</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="guide.html">Guide</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="patch-notes.html" aria-current="page">Patch notes</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
+        </ul>
+      </nav>
+      <p class="disclaimer">PoW Bot is an independent project and is not affiliated with, endorsed by, or operated by Discord Inc., ArenaNet or NCSOFT.</p>
+    </div>
+  </footer>
+</body>
+</html>

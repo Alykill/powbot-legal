@@ -42,6 +42,7 @@
           <li><a href="./#get-started">Get started</a></li>
           <li><a href="guide.html" aria-current="page">Guide</a></li>
           <li><a href="./#faq">FAQ</a></li>
+          <li><a href="patch-notes.html">Patch notes</a></li>
           <li><a href="support.html">Support</a></li>
         </ul>
       </nav>
@@ -57,6 +58,7 @@
             <li><a href="./#get-started">Get started</a></li>
             <li><a href="guide.html" aria-current="page">Guide</a></li>
             <li><a href="./#faq">FAQ</a></li>
+            <li><a href="patch-notes.html">Patch notes</a></li>
             <li><a href="support.html">Support</a></li>
           </ul>
         </nav>
@@ -157,7 +159,7 @@
 
           <h3>No uploader? Add logs by hand</h3>
           <ul>
-            <li><strong>Paste a dps.report link</strong> in the event channel during the event.</li>
+            <li><strong>Paste a dps.report link</strong> in the event channel during the event. The fight itself has to be from the event, so for older logs use <code>/import_log_event</code> instead.</li>
             <li><strong>Drop a <code>.zevtc</code> or <code>.evtc</code> file</strong> into the event channel, and PoW uploads it to dps.report for you.</li>
           </ul>
           <p>You can mix all of these: PoW recognizes the same fight coming in from different places and counts it once.</p>
@@ -166,7 +168,7 @@
           <ol>
             <li>Run <code>/uploader_list</code>. Your uploader should be listed. <code>/setup</code> also shows how many uploaders are registered.</li>
             <li>During your next event, a minute or two after the first kill, run <code>/upload_status</code> with the event's name. Logs PoW has picked up are listed there.</li>
-            <li>When you paste a link or drop a file, PoW reacts to it: a checkmark means it was accepted, &#9851;&#65039; means that fight was already recorded, and &#9888;&#65039; means something went wrong.</li>
+            <li>When you paste a link or drop a file, PoW reacts to it: a checkmark means it was accepted, &#9851;&#65039; means that fight was already recorded, &#9203; means PoW kept it and will retry (for example while dps.report is down), &#9200; means the fight wasn't recorded during this event, and &#9888;&#65039; means something went wrong.</li>
           </ol>
 
           <h3>When logs are late</h3>
@@ -343,6 +345,7 @@
               <div><dt><code>/retry_failed_uploads</code></dt><dd>Try failed uploads for an event again.</dd></div>
               <div><dt><code>/rebuild_metrics</code></dt><dd>Recalculate an event's stats and, if you like, post its summary again.</dd></div>
               <div><dt><code>/refresh_event_embeds</code></dt><dd>Update an event's posted summary and analytics with the latest data.</dd></div>
+              <div><dt><code>/retry_publication</code></dt><dd>Post an event's summary and analytics now if posting them failed.</dd></div>
             </dl>
           </details>
         </section>
@@ -361,6 +364,7 @@
           <li><a href="guide.html">Guide</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="patch-notes.html">Patch notes</a></li>
           <li><a href="support.html">Support</a></li>
           <li><a href="mailto:gw2.powbot@gmail.com">gw2.powbot@gmail.com</a></li>
         </ul>
